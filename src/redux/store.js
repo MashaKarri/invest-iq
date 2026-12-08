@@ -9,3 +9,9 @@ export const store = configureStore({
     transactions: transactionsReducer,
   },
 });
+
+store.subscribe(() => {
+  const transactions = store.getState().transactions.transactions;
+
+  localStorage.setItem("investiq-transactions", JSON.stringify(transactions));
+});

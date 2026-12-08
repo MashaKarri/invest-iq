@@ -1,7 +1,17 @@
 import { createSlice } from "@reduxjs/toolkit";
 
+const getSavedTransactions = () => {
+  try {
+    const savedTransactions = localStorage.getItem("investiq-transactions");
+    return savedTransactions ? JSON.parse(savedTransactions) : [];
+  } catch {
+    localStorage.removeItem("investiq-transactions");
+    return [];
+  }
+};
+
 const initialState = {
-  transactions: [],
+  transactions: getSavedTransactions(),
 };
 
 const transactionsSlice = createSlice({

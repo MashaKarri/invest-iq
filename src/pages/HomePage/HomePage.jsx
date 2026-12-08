@@ -1,4 +1,14 @@
 import { useRef, useState, useEffect } from "react";
+import { useDispatch, useSelector } from "react-redux";
+import { toast } from "react-toastify";
+
+import {
+  addTransaction,
+  removeTransaction,
+} from "../../redux/slices/transactionsSlice";
+
+import { selectTransactions } from "../../redux/selectors/transactionsSelectors";
+import { selectUser } from "../../redux/selectors/authSelectors";
 
 import { LuCalendarDays, LuChevronUp, LuChevronDown } from "react-icons/lu";
 import { MdBarChart } from "react-icons/md";
@@ -50,13 +60,24 @@ import {
 } from "./HomePage.styled.js";
 
 function HomePage() {
+  const dispatch = useDispatch();
+
+  const transactions = useSelector(selectTransactions);
+  const user = useSelector(selectUser);
+
   const [showBalanceTooltip, setShowBalanceTooltip] = useState(false);
+
   const [activeTab, setActiveTab] = useState("expense");
+
   const [selectedDate, setSelectedDate] = useState("");
+  const [description, setDescription] = useState("");
   const [selectedCategory, setSelectedCategory] = useState("");
+  const [amount, setAmount] = useState("");
+
   const [isCategoryOpen, setIsCategoryOpen] = useState(false);
 
   const categoryRef = useRef(null);
+  const dateRef = useRef(null);
 
   const categories = [
     { value: "transport", label: "Транспорт" },
@@ -70,6 +91,16 @@ function HomePage() {
     { value: "sport", label: "Спорт, хобі" },
     { value: "education", label: "Навчання" },
     { value: "other", label: "Інше" },
+  ];
+
+  const financeIcons = [
+    { src: hand, left: "2%", bottom: "8%", rotate: "-20deg" },
+    { src: calculator, left: "13%", bottom: "3%", rotate: "15deg" },
+    { src: chart, left: "24%", bottom: "7%", rotate: "-15deg" },
+    { src: hand, left: "43%", bottom: "5%", rotate: "20deg" },
+    { src: calculator, left: "64%", bottom: "3%", rotate: "-10deg" },
+    { src: chart, left: "82%", bottom: "8%", rotate: "15deg" },
+    { src: hand, left: "94%", bottom: "4%", rotate: "-15deg" },
   ];
 
   useEffect(() => {
@@ -86,18 +117,6 @@ function HomePage() {
     };
   }, []);
 
-  const dateRef = useRef(null);
-
-  const financeIcons = [
-    { src: hand, left: "2%", bottom: "8%", rotate: "-20deg" },
-    { src: calculator, left: "13%", bottom: "3%", rotate: "15deg" },
-    { src: chart, left: "24%", bottom: "7%", rotate: "-15deg" },
-    { src: hand, left: "43%", bottom: "5%", rotate: "20deg" },
-    { src: calculator, left: "64%", bottom: "3%", rotate: "-10deg" },
-    { src: chart, left: "82%", bottom: "8%", rotate: "15deg" },
-    { src: hand, left: "94%", bottom: "4%", rotate: "-15deg" },
-  ];
-
   const openDatePicker = () => {
     if (dateRef.current) {
       dateRef.current.showPicker();
@@ -110,28 +129,90 @@ function HomePage() {
     return new Date(`${date}T00:00:00`).toLocaleDateString("uk-UA");
   };
 
-  const [transactions, setTransactions] = useState(() =>
-    Array.from({ length: 20 }, (_, index) => ({
-      id: index + 1,
-      date: `0${(index % 9) + 1}.12.2026`,
-      description: ["Продукти", "Кава", "Таксі", "Покупки", "Обід", "Книги"][
-        index % 6
-      ],
-      category: [
-        "Продукти",
-        "Кафе",
-        "Транспорт",
-        "Покупки",
-        "Продукти",
-        "Інше",
-      ][index % 6],
-      amount: (index + 1) * 125,
-    })),
-  );
+  const formatAmount = (amount, type) => {
+    const sign = type === "expense" ? "-" : "+";
 
-  const formatAmount = (amount) => {
-    return `-${Number(amount).toFixed(2)} грн.`;
+    return `${sign}${Number(amount).toFixed(2)} грн.`;
   };
+
+  const handleAddTransaction = () => {
+    if (!selectedDate) {
+      toast.error("Оберіть дату");
+      return;
+    }
+
+    if (!description.trim()) {
+      toast.error("Введіть опис товару");
+      return;
+    }
+
+    if (!selectedCategory) {
+      toast.error("Оберіть категорію");
+      return;
+    }
+
+    const numericAmount = Number(amount.replace(",", "."));
+
+    if (!Number.isFinite(numericAmount) || numericAmount <= 0) {
+      toast.error("Введіть правильну суму");
+      return;
+    }
+
+    const categoryLabel = categories.find(
+      (category) => category.value === selectedCategory,
+    )?.label;
+
+    const newTransaction = {
+      id: Date.now(),
+      date: selectedDate,
+      description: description.trim(),
+      category: categoryLabel,
+      categoryValue: selectedCategory,
+      amount: numericAmount,
+      type: activeTab,
+      userEmail: user.email,
+    };
+
+    dispatch(addTransaction(newTransaction));
+
+    setSelectedDate("");
+    setDescription("");
+    setSelectedCategory("");
+    setAmount("");
+
+    toast.success(
+      activeTab === "expense"
+        ? "Витрату успішно додано"
+        : "Дохід успішно додано",
+    );
+  };
+
+  const handleDeleteTransaction = (id) => {
+    dispatch(removeTransaction(id));
+
+    toast.success("Транзакцію успішно видалено");
+  };
+
+  const handleClearForm = () => {
+    setSelectedDate("");
+    setDescription("");
+    setSelectedCategory("");
+    setAmount("");
+    setIsCategoryOpen(false);
+  };
+
+  const visibleTransactions = transactions
+    .filter(
+      (transaction) =>
+        transaction.type === activeTab && transaction.userEmail === user?.email,
+    )
+    .sort((a, b) => b.date.localeCompare(a.date));
+
+  const visibleRowsCount = 12;
+  const emptyRowsCount = Math.max(
+    0,
+    visibleRowsCount - visibleTransactions.length,
+  );
 
   return (
     <HomeWrapper>
@@ -224,7 +305,12 @@ function HomePage() {
               </DateInput>
 
               <FieldsGroup>
-                <DescriptionInput type="text" placeholder="Опис товару" />
+                <DescriptionInput
+                  type="text"
+                  placeholder="Опис товару"
+                  value={description}
+                  onChange={(event) => setDescription(event.target.value)}
+                />
 
                 <CategoryDropdown ref={categoryRef}>
                   <CategoryDropdownButton
@@ -263,14 +349,25 @@ function HomePage() {
                 </CategoryDropdown>
 
                 <AmountField>
-                  <AmountInput placeholder="0,00" />
+                  <AmountInput
+                    type="text"
+                    inputMode="decimal"
+                    placeholder="0,00"
+                    value={amount}
+                    onChange={(event) => setAmount(event.target.value)}
+                  />
+
                   <FaCalculator />
                 </AmountField>
               </FieldsGroup>
 
-              <FormButton type="button">ВВЕСТИ</FormButton>
+              <FormButton type="button" onClick={handleAddTransaction}>
+                ВВЕСТИ
+              </FormButton>
 
-              <ClearButton type="button">ОЧИСТИТИ</ClearButton>
+              <ClearButton type="button" onClick={handleClearForm}>
+                ОЧИСТИТИ
+              </ClearButton>
             </TransactionForm>
 
             <ContentGrid>
@@ -284,25 +381,36 @@ function HomePage() {
                 </TableHeader>
 
                 <TransactionsBody>
-                  {transactions.map((transaction) => (
+                  {visibleTransactions.map((transaction) => (
                     <TableRow key={transaction.id}>
-                      <span>{transaction.date}</span>
+                      <span>{formatDate(transaction.date)}</span>
 
                       <span>{transaction.description}</span>
 
                       <span className="category">{transaction.category}</span>
 
                       <span className="amount">
-                        {formatAmount(transaction.amount)}
+                        {formatAmount(transaction.amount, transaction.type)}
                       </span>
 
                       <button
                         type="button"
                         className="delete-button"
                         aria-label={`Видалити ${transaction.description}`}
+                        onClick={() => handleDeleteTransaction(transaction.id)}
                       >
                         <IoTrashOutline />
                       </button>
+                    </TableRow>
+                  ))}
+
+                  {Array.from({ length: emptyRowsCount }).map((_, index) => (
+                    <TableRow key={`empty-${index}`}>
+                      <span></span>
+                      <span></span>
+                      <span className="category"></span>
+                      <span className="amount"></span>
+                      <span></span>
                     </TableRow>
                   ))}
                 </TransactionsBody>
