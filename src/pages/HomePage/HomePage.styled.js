@@ -542,9 +542,16 @@ export const TableRow = styled.div`
 
   .amount {
     text-align: right;
-    color: #e7192e;
     font-weight: 700;
     white-space: nowrap;
+  }
+
+  .amount.expense {
+    color: #e7192e;
+  }
+
+  .amount.income {
+    color: #407946;
   }
 
   .delete-button {

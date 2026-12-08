@@ -79,7 +79,7 @@ function HomePage() {
   const categoryRef = useRef(null);
   const dateRef = useRef(null);
 
-  const categories = [
+  const expenseCategories = [
     { value: "transport", label: "Транспорт" },
     { value: "food", label: "Продукти" },
     { value: "health", label: "Здоров’я" },
@@ -92,6 +92,14 @@ function HomePage() {
     { value: "education", label: "Навчання" },
     { value: "other", label: "Інше" },
   ];
+
+  const incomeCategories = [
+    { value: "salary", label: "ЗП" },
+    { value: "additional", label: "Дод. прибуток" },
+  ];
+
+  const categories =
+    activeTab === "expense" ? expenseCategories : incomeCategories;
 
   const financeIcons = [
     { src: hand, left: "2%", bottom: "8%", rotate: "-20deg" },
@@ -307,7 +315,9 @@ function HomePage() {
               <FieldsGroup>
                 <DescriptionInput
                   type="text"
-                  placeholder="Опис товару"
+                  placeholder={
+                    activeTab === "expense" ? "Опис товару" : "Опис прибутку"
+                  }
                   value={description}
                   onChange={(event) => setDescription(event.target.value)}
                 />
@@ -323,7 +333,9 @@ function HomePage() {
                         ? categories.find(
                             (category) => category.value === selectedCategory,
                           )?.label
-                        : "Категорія товару"}
+                        : activeTab === "expense"
+                          ? "Категорія товару"
+                          : "Категорія прибутку"}
                     </span>
 
                     {isCategoryOpen ? <LuChevronUp /> : <LuChevronDown />}
@@ -389,7 +401,11 @@ function HomePage() {
 
                       <span className="category">{transaction.category}</span>
 
-                      <span className="amount">
+                      <span
+                        className={`amount ${
+                          transaction.type === "income" ? "income" : "expense"
+                        }`}
+                      >
                         {formatAmount(transaction.amount, transaction.type)}
                       </span>
 
