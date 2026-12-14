@@ -59,6 +59,9 @@ import {
   SummaryCard,
   SummaryTitle,
   SummaryContent,
+  SummaryRow,
+  SummaryMonth,
+  SummaryAmount,
   BalanceTooltip,
   TooltipTitle,
   TooltipText,
@@ -259,6 +262,44 @@ function HomePage() {
         transaction.type === activeTab && transaction.userEmail === user?.email,
     )
     .sort((a, b) => b.date.localeCompare(a.date));
+
+  const monthlySummary = (() => {
+    const today = new Date();
+
+    const userTransactions = transactions.filter(
+      (transaction) =>
+        transaction.userEmail === user?.email && transaction.type === activeTab,
+    );
+
+    const monthlyTotals = userTransactions.reduce((result, transaction) => {
+      const month = transaction.date.slice(0, 7);
+
+      result[month] = (result[month] || 0) + transaction.amount;
+
+      return result;
+    }, {});
+
+    return Array.from({ length: 6 }, (_, index) => {
+      const date = new Date(
+        today.getFullYear(),
+        today.getMonth() - (5 - index),
+        1,
+      );
+
+      const monthKey = `${date.getFullYear()}-${String(
+        date.getMonth() + 1,
+      ).padStart(2, "0")}`;
+
+      const monthName = date
+        .toLocaleDateString("uk-UA", { month: "long" })
+        .toUpperCase();
+
+      return {
+        month: monthName,
+        amount: monthlyTotals[monthKey] || 0,
+      };
+    }).reverse();
+  })();
 
   const visibleRowsCount = 12;
   const emptyRowsCount = Math.max(
@@ -498,7 +539,21 @@ function HomePage() {
 
               <SummaryCard>
                 <SummaryTitle>ЗВЕДЕННЯ</SummaryTitle>
-                <SummaryContent />
+
+                <SummaryContent>
+                  {monthlySummary.map((item) => (
+                    <SummaryRow key={item.month}>
+                      <SummaryMonth>{item.month}</SummaryMonth>
+
+                      <SummaryAmount>
+                        {item.amount.toLocaleString("uk-UA", {
+                          minimumFractionDigits: 2,
+                          maximumFractionDigits: 2,
+                        })}
+                      </SummaryAmount>
+                    </SummaryRow>
+                  ))}
+                </SummaryContent>
               </SummaryCard>
             </ContentGrid>
           </MainCard>
