@@ -81,6 +81,26 @@ export const BalanceValue = styled.div`
   margin-right: 15px;
   box-sizing: border-box;
   cursor: pointer;
+
+  input {
+    width: 110px;
+    min-width: 0;
+    padding: 0;
+    border: none;
+    outline: none;
+    background: transparent;
+    font-family: inherit;
+    font-size: inherit;
+    font-weight: inherit;
+    letter-spacing: inherit;
+    color: #000000;
+    text-align: right;
+  }
+
+  input::placeholder {
+    color: #000000;
+    opacity: 1;
+  }
 `;
 
 export const ConfirmButton = styled.button`

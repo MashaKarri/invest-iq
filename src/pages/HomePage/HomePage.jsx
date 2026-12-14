@@ -7,8 +7,13 @@ import {
   removeTransaction,
 } from "../../redux/slices/transactionsSlice";
 
-import { selectTransactions } from "../../redux/selectors/transactionsSelectors";
+import {
+  selectTransactions,
+  selectCurrentBalance,
+} from "../../redux/selectors/transactionsSelectors";
+
 import { selectUser } from "../../redux/selectors/authSelectors";
+import { setInitialBalance } from "../../redux/slices/balanceSlice";
 
 import { LuCalendarDays, LuChevronUp, LuChevronDown } from "react-icons/lu";
 import { MdBarChart } from "react-icons/md";
@@ -64,6 +69,12 @@ function HomePage() {
 
   const transactions = useSelector(selectTransactions);
   const user = useSelector(selectUser);
+
+  const currentBalance = useSelector(selectCurrentBalance);
+
+  const initialBalance = useSelector((state) => state.balance.initialBalance);
+
+  const [balanceInput, setBalanceInput] = useState("");
 
   const [showBalanceTooltip, setShowBalanceTooltip] = useState(false);
 
@@ -125,6 +136,25 @@ function HomePage() {
     };
   }, []);
 
+  const handleConfirmBalance = () => {
+    const numericBalance = Number(balanceInput.replace(",", "."));
+
+    if (
+      !balanceInput.trim() ||
+      !Number.isFinite(numericBalance) ||
+      numericBalance < 0
+    ) {
+      toast.error("Введіть правильний початковий баланс");
+      return;
+    }
+
+    dispatch(setInitialBalance(numericBalance));
+
+    setBalanceInput("");
+
+    toast.success("Початковий баланс успішно збережено");
+  };
+
   const openDatePicker = () => {
     if (dateRef.current) {
       dateRef.current.showPicker();
@@ -164,6 +194,20 @@ function HomePage() {
     if (!Number.isFinite(numericAmount) || numericAmount <= 0) {
       toast.error("Введіть правильну суму");
       return;
+    }
+
+    if (activeTab === "expense") {
+      const availableBalance = Number(currentBalance.toFixed(2));
+
+      if (initialBalance === null || availableBalance <= 0) {
+        toast.error("Недостатньо коштів на рахунку");
+        return;
+      }
+
+      if (numericAmount > availableBalance) {
+        toast.error("Сума витрати перевищує доступний баланс");
+        return;
+      }
     }
 
     const categoryLabel = categories.find(
@@ -245,11 +289,27 @@ function HomePage() {
             <BalanceLabel>Баланс:</BalanceLabel>
 
             <BalanceValue
-              onMouseEnter={() => setShowBalanceTooltip(true)}
+              onMouseEnter={() => {
+                if (initialBalance === null) {
+                  setShowBalanceTooltip(true);
+                }
+              }}
               onMouseLeave={() => setShowBalanceTooltip(false)}
             >
-              00.00 UAH
-              {showBalanceTooltip && (
+              {initialBalance === null ? (
+                <input
+                  type="text"
+                  inputMode="decimal"
+                  placeholder="00.00 UAH"
+                  value={balanceInput}
+                  onChange={(event) => setBalanceInput(event.target.value)}
+                  aria-label="Початковий баланс"
+                />
+              ) : (
+                `${currentBalance.toFixed(2)} UAH`
+              )}
+
+              {showBalanceTooltip && initialBalance === null && (
                 <BalanceTooltip>
                   <TooltipTitle>
                     Привіт! Для початку роботи внесіть свій поточний баланс
@@ -263,7 +323,11 @@ function HomePage() {
               )}
             </BalanceValue>
 
-            <ConfirmButton type="button">ПІДТВЕРДИТИ</ConfirmButton>
+            {initialBalance === null && (
+              <ConfirmButton type="button" onClick={handleConfirmBalance}>
+                ПІДТВЕРДИТИ
+              </ConfirmButton>
+            )}
 
             <AccountsLink type="button">
               Перейти до рахунків
