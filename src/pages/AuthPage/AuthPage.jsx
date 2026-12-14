@@ -1,3 +1,5 @@
+import { useGoogleLogin } from "@react-oauth/google";
+
 import { useState } from "react";
 import { useDispatch } from "react-redux";
 import { useNavigate } from "react-router-dom";
@@ -153,6 +155,50 @@ function AuthPage() {
     setErrors({});
   };
 
+  const handleGoogleLogin = useGoogleLogin({
+    onSuccess: async (tokenResponse) => {
+      try {
+        const response = await fetch(
+          "https://www.googleapis.com/oauth2/v3/userinfo",
+          {
+            headers: {
+              Authorization: `Bearer ${tokenResponse.access_token}`,
+            },
+          },
+        );
+
+        if (!response.ok) {
+          throw new Error("Не вдалося отримати дані користувача");
+        }
+
+        const decoded = await response.json();
+
+        const user = {
+          id: decoded.sub,
+          name: decoded.name,
+          email: decoded.email,
+          picture: decoded.picture,
+          isLoggedIn: true,
+        };
+
+        localStorage.setItem("investiq-current-user", JSON.stringify(user));
+
+        dispatch(setUser(user));
+
+        toast.success("Авторизація через Google успішна!");
+
+        navigate("/home");
+      } catch (error) {
+        console.error("Google authorization error:", error);
+        toast.error("Помилка авторизації через Google");
+      }
+    },
+
+    onError: () => {
+      toast.error("Не вдалося увійти через Google");
+    },
+  });
+
   return (
     <AuthWrapper>
       <AuthHeader>
@@ -189,16 +235,9 @@ function AuthPage() {
             Ви можете авторизуватися за допомогою акаунта Google
           </AuthText>
 
-          <GoogleButton
-            type="button"
-            onClick={() =>
-              setErrors({
-                google: "Авторизація через Google поки не підключена",
-              })
-            }
-          >
-            <FcGoogle size={20} />
-            Google
+          <GoogleButton type="button" onClick={() => handleGoogleLogin()}>
+            <FcGoogle size={18} />
+            <span>Google</span>
           </GoogleButton>
 
           <AuthText>
