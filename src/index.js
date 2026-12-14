@@ -14,7 +14,7 @@ const root = ReactDOM.createRoot(document.getElementById("root"));
 root.render(
   <GoogleOAuthProvider clientId="147507843036-pebovn4j2nku0d6me429f2qpgaviqhsb.apps.googleusercontent.com">
     <Provider store={store}>
-      <BrowserRouter>
+      <BrowserRouter basename="/invest-iq">
         <GlobalStyle />
         <App />
       </BrowserRouter>
