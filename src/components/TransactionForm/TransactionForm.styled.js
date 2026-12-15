@@ -1,0 +1,289 @@
+import styled from "styled-components";
+
+export const Tabs = styled.div`
+  display: flex;
+  width: 280px;
+  height: 40px;
+  margin-left: -20px;
+  transform: translateY(-40px);
+  margin-bottom: -32px;
+  overflow: hidden;
+  border-radius: 18px 18px 0 0;
+  background: #f2f5fc;
+  flex-shrink: 0;
+`;
+
+export const Tab = styled.button`
+  flex: 1;
+  height: 100%;
+  border: none;
+  border-radius: 18px 18px 0 0;
+  background: ${({ $active }) => ($active ? "#fefefe" : "#fafbfd")};
+  color: ${({ $active }) => ($active ? "#ff751d" : "#000000")};
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  cursor: pointer;
+
+  transition:
+    background 0.2s ease,
+    color 0.2s ease;
+`;
+
+export const TransactionForm = styled.div`
+  display: grid;
+  grid-template-columns:
+    auto
+    minmax(0, 1fr)
+    auto
+    auto;
+
+  align-items: center;
+  gap: 15px;
+  padding: 25px 0 61px;
+  flex-shrink: 0;
+`;
+
+export const DateInput = styled.div`
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  height: 40px;
+  min-width: 0;
+  color: #52555f;
+  font-size: 12px;
+  font-weight: 900;
+  letter-spacing: 0.04em;
+  white-space: nowrap;
+
+  .calendar-button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0;
+    border: none;
+    background: transparent;
+    color: #52555f;
+    cursor: pointer;
+
+    svg {
+      font-size: 20px;
+    }
+  }
+
+  .date-text {
+    pointer-events: none;
+  }
+
+  input {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    opacity: 0;
+    pointer-events: none;
+  }
+`;
+
+export const FieldsGroup = styled.div`
+  position: relative;
+  z-index: 1;
+  display: grid;
+  grid-template-columns:
+    minmax(0, 1.5fr)
+    minmax(0, 1fr)
+    minmax(90px, 0.6fr);
+
+  min-width: 0;
+  height: 44px;
+  border: 2px solid #f5f6fb;
+  border-radius: 16px 16px 16px 0;
+  overflow: visible;
+  background: transparent;
+  box-sizing: border-box;
+
+  > * {
+    min-width: 0;
+    height: 100%;
+    border: none;
+    border-radius: 0;
+    background: transparent;
+  }
+
+  > * + * {
+    border-left: 2px solid #f5f6fb;
+  }
+`;
+
+export const DescriptionInput = styled.input`
+  width: 100%;
+  padding: 0 21px;
+  outline: none;
+  font-family: inherit;
+  font-weight: 400;
+  font-size: 12px;
+  letter-spacing: 0.02em;
+  color: #52555f;
+  box-sizing: border-box;
+
+  &::placeholder {
+    color: #c7ccdc;
+  }
+`;
+
+export const CategoryDropdown = styled.div`
+  position: relative;
+  width: 100%;
+  height: 100%;
+  min-width: 0;
+  z-index: 30;
+`;
+
+export const CategoryDropdownButton = styled.button`
+  width: 100%;
+  height: 100%;
+  padding: 0 20px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  border: none;
+  border-radius: 0;
+  background: #ffffff;
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 400;
+  letter-spacing: 0.02em;
+  color: #52555f;
+  cursor: pointer;
+  box-sizing: border-box;
+
+  span {
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+    text-align: left;
+  }
+
+  .placeholder {
+    color: #c7ccdc;
+  }
+
+  svg {
+    flex-shrink: 0;
+    width: 12px;
+    height: 17px;
+    color: #c7ccdc;
+    stroke-width: 2;
+  }
+`;
+
+export const CategoryDropdownMenu = styled.div`
+  position: absolute;
+  top: 100%;
+  width: 100%;
+  max-height: 365px;
+  overflow-y: auto;
+  overflow-x: hidden;
+  background: #ffffff;
+  border: 2px solid #f5f6fb;
+  box-shadow: 0 3px 4px 0 rgba(170, 178, 197, 0.4);
+  z-index: 100;
+
+  &::-webkit-scrollbar {
+    width: 4px;
+  }
+
+  &::-webkit-scrollbar-thumb {
+    background: #e5e7ef;
+    border-radius: 4px;
+  }
+
+  &::-webkit-scrollbar-track {
+    background: #ffffff;
+  }
+`;
+
+export const CategoryDropdownOption = styled.button`
+  display: flex;
+  align-items: center;
+  width: 100%;
+  min-height: 33px;
+  padding: 10px 20px;
+  border: none;
+  background: ${({ $selected }) => ($selected ? "#f5f6fb;" : "#ffffff")};
+  color: ${({ $selected }) => ($selected ? "#52555f;" : "#c7ccdc")};
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 400;
+  letter-spacing: 0.02em;
+  text-align: left;
+  cursor: pointer;
+  box-sizing: border-box;
+
+  &:hover {
+    background: #f5f6fb;
+    color: #52555f;
+  }
+`;
+
+export const AmountField = styled.div`
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 0 20px;
+  box-sizing: border-box;
+
+  svg {
+    flex-shrink: 0;
+    font-size: 15px;
+    color: #52555f;
+  }
+`;
+
+export const AmountInput = styled.input`
+  width: 100%;
+  min-width: 0;
+  padding: 0;
+  border: none;
+  outline: none;
+  background: transparent;
+  font-family: inherit;
+  font-weight: 400;
+  font-size: 12px;
+  letter-spacing: 0.02em;
+  text-align: right;
+  color: #52555f;
+
+  &::placeholder {
+    color: #c7ccdc;
+  }
+`;
+
+export const FormButton = styled.button`
+  height: 44px;
+  padding: 0 34px;
+  border: none;
+  border-radius: 16px;
+  background: #ff751d;
+  color: #ffffff;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  white-space: nowrap;
+  cursor: pointer;
+`;
+
+export const ClearButton = styled.button`
+  height: 44px;
+  padding: 0 25px;
+  border: 2px solid #f5f6fb;
+  border-radius: 16px;
+  background: transparent;
+  color: #52555f;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  white-space: nowrap;
+  cursor: pointer;
+`;

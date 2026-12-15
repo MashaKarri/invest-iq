@@ -15,56 +15,19 @@ import {
 import { selectUser } from "../../redux/selectors/authSelectors";
 import { setInitialBalance } from "../../redux/slices/balanceSlice";
 
-import { LuCalendarDays, LuChevronUp, LuChevronDown } from "react-icons/lu";
-import { MdBarChart } from "react-icons/md";
-import { FaCalculator } from "react-icons/fa";
-import { IoTrashOutline } from "react-icons/io5";
-
 import Header from "../../components/Header/Header";
-
-import hand from "../../assets/finance-icons/hand.svg";
-import calculator from "../../assets/finance-icons/calculator.svg";
-import chart from "../../assets/finance-icons/chart.svg";
+import BalanceSection from "../../components/BalanceSection/BalanceSection";
+import FinanceBackground from "../../components/FinanceBackground/FinanceBackground";
+import TransactionForm from "../../components/TransactionForm/TransactionForm";
+import TransactionsTable from "../../components/TransactionsTable/TransactionsTable";
+import MonthlySummary from "../../components/MonthlySummary/MonthlySummary";
 
 import {
   HomeWrapper,
   HomeBackground,
   HomeContent,
-  BalanceSection,
-  BalanceLabel,
-  BalanceValue,
-  ConfirmButton,
-  AccountsLink,
-  FinanceIcon,
   MainCard,
-  Tabs,
-  Tab,
-  TransactionForm,
-  DateInput,
-  FieldsGroup,
-  DescriptionInput,
-  CategoryDropdown,
-  CategoryDropdownButton,
-  CategoryDropdownMenu,
-  CategoryDropdownOption,
-  AmountField,
-  AmountInput,
-  FormButton,
-  ClearButton,
   ContentGrid,
-  TransactionsTable,
-  TableHeader,
-  TransactionsBody,
-  TableRow,
-  SummaryCard,
-  SummaryTitle,
-  SummaryContent,
-  SummaryRow,
-  SummaryMonth,
-  SummaryAmount,
-  BalanceTooltip,
-  TooltipTitle,
-  TooltipText,
 } from "./HomePage.styled.js";
 
 function HomePage() {
@@ -114,16 +77,6 @@ function HomePage() {
 
   const categories =
     activeTab === "expense" ? expenseCategories : incomeCategories;
-
-  const financeIcons = [
-    { src: hand, left: "2%", bottom: "8%", rotate: "-20deg" },
-    { src: calculator, left: "13%", bottom: "3%", rotate: "15deg" },
-    { src: chart, left: "24%", bottom: "7%", rotate: "-15deg" },
-    { src: hand, left: "43%", bottom: "5%", rotate: "20deg" },
-    { src: calculator, left: "64%", bottom: "3%", rotate: "-10deg" },
-    { src: chart, left: "82%", bottom: "8%", rotate: "15deg" },
-    { src: hand, left: "94%", bottom: "4%", rotate: "-15deg" },
-  ];
 
   useEffect(() => {
     const handleClickOutside = (event) => {
@@ -312,249 +265,52 @@ function HomePage() {
       <Header />
 
       <HomeBackground>
-        {financeIcons.map((icon, index) => (
-          <FinanceIcon
-            key={index}
-            src={icon.src}
-            alt=""
-            style={{
-              left: icon.left,
-              bottom: icon.bottom,
-              transform: `rotate(${icon.rotate})`,
-            }}
-          />
-        ))}
+        <FinanceBackground />
 
         <HomeContent>
-          <BalanceSection>
-            <BalanceLabel>Баланс:</BalanceLabel>
-
-            <BalanceValue
-              onMouseEnter={() => {
-                if (initialBalance === null) {
-                  setShowBalanceTooltip(true);
-                }
-              }}
-              onMouseLeave={() => setShowBalanceTooltip(false)}
-            >
-              {initialBalance === null ? (
-                <input
-                  type="text"
-                  inputMode="decimal"
-                  placeholder="00.00 UAH"
-                  value={balanceInput}
-                  onChange={(event) => setBalanceInput(event.target.value)}
-                  aria-label="Початковий баланс"
-                />
-              ) : (
-                `${currentBalance.toFixed(2)} UAH`
-              )}
-
-              {showBalanceTooltip && initialBalance === null && (
-                <BalanceTooltip>
-                  <TooltipTitle>
-                    Привіт! Для початку роботи внесіть свій поточний баланс
-                    рахунку!
-                  </TooltipTitle>
-
-                  <TooltipText>
-                    Ви не можете витрачати гроші, поки їх у Вас немає :)
-                  </TooltipText>
-                </BalanceTooltip>
-              )}
-            </BalanceValue>
-
-            {initialBalance === null && (
-              <ConfirmButton type="button" onClick={handleConfirmBalance}>
-                ПІДТВЕРДИТИ
-              </ConfirmButton>
-            )}
-
-            <AccountsLink type="button">
-              Перейти до рахунків
-              <MdBarChart />
-            </AccountsLink>
-          </BalanceSection>
+          <BalanceSection
+            initialBalance={initialBalance}
+            currentBalance={currentBalance}
+            balanceInput={balanceInput}
+            setBalanceInput={setBalanceInput}
+            showBalanceTooltip={showBalanceTooltip}
+            setShowBalanceTooltip={setShowBalanceTooltip}
+            handleConfirmBalance={handleConfirmBalance}
+          />
 
           <MainCard>
-            <Tabs>
-              <Tab
-                type="button"
-                $active={activeTab === "expense"}
-                onClick={() => setActiveTab("expense")}
-              >
-                ВИТРАТИ
-              </Tab>
-
-              <Tab
-                type="button"
-                $active={activeTab === "income"}
-                onClick={() => setActiveTab("income")}
-              >
-                ДОХІД
-              </Tab>
-            </Tabs>
-
-            <TransactionForm>
-              <DateInput>
-                <button
-                  type="button"
-                  className="calendar-button"
-                  onClick={openDatePicker}
-                  aria-label="Відкрити календар"
-                >
-                  <LuCalendarDays />
-                </button>
-
-                <span className="date-text">{formatDate(selectedDate)}</span>
-
-                <input
-                  ref={dateRef}
-                  type="date"
-                  value={selectedDate}
-                  onChange={(event) => setSelectedDate(event.target.value)}
-                  aria-label="Оберіть дату"
-                />
-              </DateInput>
-
-              <FieldsGroup>
-                <DescriptionInput
-                  type="text"
-                  placeholder={
-                    activeTab === "expense" ? "Опис товару" : "Опис прибутку"
-                  }
-                  value={description}
-                  onChange={(event) => setDescription(event.target.value)}
-                />
-
-                <CategoryDropdown ref={categoryRef}>
-                  <CategoryDropdownButton
-                    type="button"
-                    $open={isCategoryOpen}
-                    onClick={() => setIsCategoryOpen((prev) => !prev)}
-                  >
-                    <span className={!selectedCategory ? "placeholder" : ""}>
-                      {selectedCategory
-                        ? categories.find(
-                            (category) => category.value === selectedCategory,
-                          )?.label
-                        : activeTab === "expense"
-                          ? "Категорія товару"
-                          : "Категорія прибутку"}
-                    </span>
-
-                    {isCategoryOpen ? <LuChevronUp /> : <LuChevronDown />}
-                  </CategoryDropdownButton>
-
-                  {isCategoryOpen && (
-                    <CategoryDropdownMenu>
-                      {categories.map((category) => (
-                        <CategoryDropdownOption
-                          key={category.value}
-                          type="button"
-                          $selected={selectedCategory === category.value}
-                          onClick={() => {
-                            setSelectedCategory(category.value);
-                            setIsCategoryOpen(false);
-                          }}
-                        >
-                          {category.label}
-                        </CategoryDropdownOption>
-                      ))}
-                    </CategoryDropdownMenu>
-                  )}
-                </CategoryDropdown>
-
-                <AmountField>
-                  <AmountInput
-                    type="text"
-                    inputMode="decimal"
-                    placeholder="0,00"
-                    value={amount}
-                    onChange={(event) => setAmount(event.target.value)}
-                  />
-
-                  <FaCalculator />
-                </AmountField>
-              </FieldsGroup>
-
-              <FormButton type="button" onClick={handleAddTransaction}>
-                ВВЕСТИ
-              </FormButton>
-
-              <ClearButton type="button" onClick={handleClearForm}>
-                ОЧИСТИТИ
-              </ClearButton>
-            </TransactionForm>
+            <TransactionForm
+              activeTab={activeTab}
+              setActiveTab={setActiveTab}
+              selectedDate={selectedDate}
+              setSelectedDate={setSelectedDate}
+              description={description}
+              setDescription={setDescription}
+              selectedCategory={selectedCategory}
+              setSelectedCategory={setSelectedCategory}
+              amount={amount}
+              setAmount={setAmount}
+              isCategoryOpen={isCategoryOpen}
+              setIsCategoryOpen={setIsCategoryOpen}
+              categories={categories}
+              categoryRef={categoryRef}
+              dateRef={dateRef}
+              openDatePicker={openDatePicker}
+              formatDate={formatDate}
+              handleAddTransaction={handleAddTransaction}
+              handleClearForm={handleClearForm}
+            />
 
             <ContentGrid>
-              <TransactionsTable>
-                <TableHeader>
-                  <span>ДАТА</span>
-                  <span>ОПИС</span>
-                  <span>КАТЕГОРІЯ</span>
-                  <span>СУМА</span>
-                  <span></span>
-                </TableHeader>
+              <TransactionsTable
+                visibleTransactions={visibleTransactions}
+                emptyRowsCount={emptyRowsCount}
+                formatDate={formatDate}
+                formatAmount={formatAmount}
+                handleDeleteTransaction={handleDeleteTransaction}
+              />
 
-                <TransactionsBody>
-                  {visibleTransactions.map((transaction) => (
-                    <TableRow key={transaction.id}>
-                      <span>{formatDate(transaction.date)}</span>
-
-                      <span>{transaction.description}</span>
-
-                      <span className="category">{transaction.category}</span>
-
-                      <span
-                        className={`amount ${
-                          transaction.type === "income" ? "income" : "expense"
-                        }`}
-                      >
-                        {formatAmount(transaction.amount, transaction.type)}
-                      </span>
-
-                      <button
-                        type="button"
-                        className="delete-button"
-                        aria-label={`Видалити ${transaction.description}`}
-                        onClick={() => handleDeleteTransaction(transaction.id)}
-                      >
-                        <IoTrashOutline />
-                      </button>
-                    </TableRow>
-                  ))}
-
-                  {Array.from({ length: emptyRowsCount }).map((_, index) => (
-                    <TableRow key={`empty-${index}`}>
-                      <span></span>
-                      <span></span>
-                      <span className="category"></span>
-                      <span className="amount"></span>
-                      <span></span>
-                    </TableRow>
-                  ))}
-                </TransactionsBody>
-              </TransactionsTable>
-
-              <SummaryCard>
-                <SummaryTitle>ЗВЕДЕННЯ</SummaryTitle>
-
-                <SummaryContent>
-                  {monthlySummary.map((item) => (
-                    <SummaryRow key={item.month}>
-                      <SummaryMonth>{item.month}</SummaryMonth>
-
-                      <SummaryAmount>
-                        {item.amount.toLocaleString("uk-UA", {
-                          minimumFractionDigits: 2,
-                          maximumFractionDigits: 2,
-                        })}
-                      </SummaryAmount>
-                    </SummaryRow>
-                  ))}
-                </SummaryContent>
-              </SummaryCard>
+              <MonthlySummary monthlySummary={monthlySummary} />
             </ContentGrid>
           </MainCard>
         </HomeContent>
