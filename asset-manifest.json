@@ -1,17 +1,30 @@
 {
   "files": {
     "main.css": "/invest-iq/static/css/main.0e4ba9e8.css",
-    "main.js": "/invest-iq/static/js/main.a3025258.js",
+    "main.js": "/invest-iq/static/js/main.2ac4cc78.js",
     "static/media/logo.png": "/invest-iq/static/media/logo.1c40e795986c667fda1a.png",
     "static/media/calculator.svg": "/invest-iq/static/media/calculator.2d9215112cc069c82e358be17da0e33e.svg",
     "static/media/hand.svg": "/invest-iq/static/media/hand.63463092115c8d4c10f7e03355b5aaad.svg",
     "static/media/chart.svg": "/invest-iq/static/media/chart.2a8e823ad01aed19f76822a7f7728c69.svg",
+    "static/media/products.svg": "/invest-iq/static/media/products.df07f3f30673b0250e8509a553eaf511.svg",
+    "static/media/extra-income.svg": "/invest-iq/static/media/extra-income.274b942d7d35158967d993e864ed80c4.svg",
+    "static/media/hobby.svg": "/invest-iq/static/media/hobby.51a9862dadf2375bba053bfa6f6d5aed.svg",
+    "static/media/technology.svg": "/invest-iq/static/media/technology.411e6e82b13f8d5518b12773219064b6.svg",
+    "static/media/alcohol.svg": "/invest-iq/static/media/alcohol.ccd6cc167ca95060b732227c45110cf2.svg",
+    "static/media/health.svg": "/invest-iq/static/media/health.f928832372331c324d413f0de9d5f586.svg",
+    "static/media/utilities.svg": "/invest-iq/static/media/utilities.fc4d77151f1eb347014e836b23d201a1.svg",
+    "static/media/other.svg": "/invest-iq/static/media/other.b68eef1b7a483bc1b7e79625bc53a8b7.svg",
+    "static/media/homeware.svg": "/invest-iq/static/media/homeware.2532b0bc0fdcf37d35a93cd9d399b6b2.svg",
+    "static/media/salary.svg": "/invest-iq/static/media/salary.3dc4a27b8b909450685c438e686adb1b.svg",
+    "static/media/transport.svg": "/invest-iq/static/media/transport.f955ba480e6211d70e1715176dfa83c2.svg",
+    "static/media/entertainment.svg": "/invest-iq/static/media/entertainment.f32d926b8111d2b9bfaf390bee923bc3.svg",
+    "static/media/studying.svg": "/invest-iq/static/media/studying.46eda0256b952b723fd43dabae64f2fd.svg",
     "index.html": "/invest-iq/index.html",
     "main.0e4ba9e8.css.map": "/invest-iq/static/css/main.0e4ba9e8.css.map",
-    "main.a3025258.js.map": "/invest-iq/static/js/main.a3025258.js.map"
+    "main.2ac4cc78.js.map": "/invest-iq/static/js/main.2ac4cc78.js.map"
   },
   "entrypoints": [
     "static/css/main.0e4ba9e8.css",
-    "static/js/main.a3025258.js"
+    "static/js/main.2ac4cc78.js"
   ]
 }
