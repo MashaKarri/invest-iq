@@ -1,7 +1,7 @@
 {
   "files": {
     "main.css": "/invest-iq/static/css/main.0e4ba9e8.css",
-    "main.js": "/invest-iq/static/js/main.55ba01d6.js",
+    "main.js": "/invest-iq/static/js/main.ffee15a4.js",
     "static/media/logo.png": "/invest-iq/static/media/logo.1c40e795986c667fda1a.png",
     "static/media/calculator.svg": "/invest-iq/static/media/calculator.2d9215112cc069c82e358be17da0e33e.svg",
     "static/media/hand.svg": "/invest-iq/static/media/hand.63463092115c8d4c10f7e03355b5aaad.svg",
@@ -21,10 +21,10 @@
     "static/media/studying.svg": "/invest-iq/static/media/studying.46eda0256b952b723fd43dabae64f2fd.svg",
     "index.html": "/invest-iq/index.html",
     "main.0e4ba9e8.css.map": "/invest-iq/static/css/main.0e4ba9e8.css.map",
-    "main.55ba01d6.js.map": "/invest-iq/static/js/main.55ba01d6.js.map"
+    "main.ffee15a4.js.map": "/invest-iq/static/js/main.ffee15a4.js.map"
   },
   "entrypoints": [
     "static/css/main.0e4ba9e8.css",
-    "static/js/main.55ba01d6.js"
+    "static/js/main.ffee15a4.js"
   ]
 }
