@@ -1,5 +1,7 @@
 import { MdBarChart } from "react-icons/md";
 
+import { useNavigate } from "react-router-dom";
+
 import {
   BalanceSection as BalanceSectionStyled,
   BalanceLabel,
@@ -20,6 +22,8 @@ function BalanceSection({
   setShowBalanceTooltip,
   handleConfirmBalance,
 }) {
+  const navigate = useNavigate();
+
   return (
     <BalanceSectionStyled>
       <BalanceLabel>Баланс:</BalanceLabel>
@@ -64,7 +68,7 @@ function BalanceSection({
         </ConfirmButton>
       )}
 
-      <AccountsLink type="button">
+      <AccountsLink type="button" onClick={() => navigate("/reports")}>
         Перейти до розрахунків
         <MdBarChart />
       </AccountsLink>
