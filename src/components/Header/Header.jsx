@@ -6,6 +6,8 @@ import { toast } from "react-toastify";
 import { logout } from "../../redux/slices/authSlice";
 import { selectUser } from "../../redux/selectors/authSelectors";
 
+import LoadingSpinner from "../LoadingSpinner/LoadingSpinner";
+
 import logo from "../../assets/logo.png";
 import { RxCross2 } from "react-icons/rx";
 
@@ -85,7 +87,14 @@ function Header() {
 
             <ModalButtons>
               <ConfirmButton onClick={handleLogout} disabled={isLoggingOut}>
-                {isLoggingOut ? "ВИХІД..." : "ТАК"}
+                {isLoggingOut ? (
+                  <>
+                    <LoadingSpinner size={16} />
+                    ВИХІД...
+                  </>
+                ) : (
+                  "ТАК"
+                )}
               </ConfirmButton>
 
               <CancelButton

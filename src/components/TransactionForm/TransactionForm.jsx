@@ -1,6 +1,8 @@
 import { LuCalendarDays, LuChevronUp, LuChevronDown } from "react-icons/lu";
 import { FaCalculator } from "react-icons/fa";
 
+import LoadingSpinner from "../LoadingSpinner/LoadingSpinner";
+
 import {
   Tabs,
   Tab,
@@ -150,7 +152,7 @@ function TransactionForm({
         >
           {isSubmitting ? (
             <>
-              <span className="spinner" />
+              <LoadingSpinner size={16} />
               ЗБЕРЕЖЕННЯ...
             </>
           ) : (

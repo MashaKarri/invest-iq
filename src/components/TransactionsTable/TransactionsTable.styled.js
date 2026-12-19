@@ -195,6 +195,10 @@ export const ModalButtons = styled.div`
 `;
 
 export const ConfirmButton = styled.button`
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
   width: 125px;
   height: 44px;
   border: none;

@@ -2,6 +2,8 @@ import { useState, useRef } from "react";
 import { IoTrashOutline } from "react-icons/io5";
 import { RxCross2 } from "react-icons/rx";
 
+import LoadingSpinner from "../LoadingSpinner/LoadingSpinner";
+
 import {
   TransactionsTable as TransactionsTableStyled,
   TableHeader,
@@ -118,7 +120,14 @@ function TransactionsTable({
                 onClick={handleConfirmDelete}
                 disabled={isDeleting}
               >
-                {isDeleting ? "ВИДАЛЕННЯ..." : "ТАК"}
+                {isDeleting ? (
+                  <>
+                    <LoadingSpinner size={16} />
+                    ВИДАЛЕННЯ...
+                  </>
+                ) : (
+                  "ТАК"
+                )}
               </ConfirmButton>
 
               <CancelButton
