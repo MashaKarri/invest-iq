@@ -39,6 +39,11 @@ export const HomeContent = styled.div`
   box-sizing: border-box;
   display: flex;
   flex-direction: column;
+
+  @media (min-width: 768px) and (max-width: 1199px) {
+    max-width: 900px;
+    padding: 35px 51px 375px;
+  }
 `;
 
 export const MainCard = styled.section`
@@ -54,6 +59,11 @@ export const MainCard = styled.section`
   box-shadow: 0 10px 60px rgba(170, 178, 197, 0.2);
   display: flex;
   flex-direction: column;
+
+  @media (min-width: 768px) and (max-width: 1199px) {
+    min-height: auto;
+    padding: 0 30px 40px;
+  }
 `;
 
 export const ContentGrid = styled.div`
@@ -63,4 +73,9 @@ export const ContentGrid = styled.div`
   align-items: start;
   flex: none;
   min-height: 400px;
+
+  @media (min-width: 768px) and (max-width: 1199px) {
+    grid-template-columns: minmax(0, 1fr);
+    min-height: auto;
+  }
 `;

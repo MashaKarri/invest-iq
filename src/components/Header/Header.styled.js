@@ -9,6 +9,10 @@ export const HeaderWrapper = styled.header`
   justify-content: space-between;
   background-color: #ffffff;
   border-bottom: 1px solid #f0f0f0;
+
+  @media (min-width: 768px) and (max-width: 1199px) {
+    padding: 12px 24px;
+  }
 `;
 
 export const Logo = styled.div`

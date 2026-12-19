@@ -8,6 +8,13 @@ export const BalanceSection = styled.div`
   width: 100%;
   margin-bottom: 48px;
   flex-shrink: 0;
+
+  @media (min-width: 768px) and (max-width: 1199px) {
+    justify-content: center;
+    margin-bottom: 98px;
+    gap: 0;
+    padding-left: 116px;
+  }
 `;
 
 export const BalanceLabel = styled.span`
@@ -17,6 +24,10 @@ export const BalanceLabel = styled.span`
   color: rgba(82, 85, 95, 0.7);
   white-space: nowrap;
   margin-right: 40px;
+
+  @media (min-width: 768px) and (max-width: 1199px) {
+    margin-right: 20px;
+  }
 `;
 
 export const BalanceValue = styled.div`
@@ -98,6 +109,12 @@ export const AccountsLink = styled.button`
   svg {
     color: #52555f;
     font-size: 18px;
+  }
+
+  @media (min-width: 768px) and (max-width: 1199px) {
+    position: static;
+    transform: none;
+    margin-left: auto;
   }
 `;
 

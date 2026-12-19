@@ -32,6 +32,10 @@ export const ReportsContent = styled.div`
   display: flex;
   flex-direction: column;
   gap: 30px;
+
+  @media (min-width: 768px) and (max-width: 1199px) {
+    padding: 40px 54px 76px;
+  }
 `;
 
 export const ReportsToolbar = styled.div`
@@ -41,6 +45,10 @@ export const ReportsToolbar = styled.div`
   justify-content: space-between;
   min-height: 50px;
   margin-bottom: 5px;
+
+  @media (min-width: 768px) and (max-width: 1199px) {
+    gap: 15px;
+  }
 `;
 
 export const BackLink = styled(Link)`
@@ -64,6 +72,10 @@ export const BalanceGroup = styled.div`
   display: flex;
   align-items: center;
   gap: 25px;
+
+  @media (min-width: 768px) and (max-width: 1199px) {
+    gap: 20px;
+  }
 `;
 
 export const BalanceLabel = styled.span`
@@ -116,6 +128,10 @@ export const PeriodValue = styled.div`
     letter-spacing: 0.02em;
     text-align: center;
     color: #000000;
+  }
+
+  @media (min-width: 768px) and (max-width: 1199px) {
+    gap: 12px;
   }
 `;
 
@@ -182,6 +198,10 @@ export const ChartCard = styled.section`
   background: #ffffff;
   border-radius: 30px;
   box-shadow: 0 10px 60px 0 rgba(170, 178, 197, 0.2);
+
+  @media (min-width: 768px) and (max-width: 1199px) {
+    padding: 25px 15px 19px;
+  }
 `;
 
 export const ChartWrapper = styled.div`

@@ -7,6 +7,10 @@ export const CategoriesCard = styled.section`
   background: #ffffff;
   border-radius: 30px;
   box-shadow: 0 10px 60px 0 rgba(170, 178, 197, 0.2);
+
+  @media (min-width: 768px) and (max-width: 1199px) {
+    padding: 20px 21px 30px;
+  }
 `;
 
 export const CategoriesTabs = styled.div`
@@ -15,6 +19,10 @@ export const CategoriesTabs = styled.div`
   justify-content: center;
   gap: 30px;
   margin-bottom: 25px;
+
+  @media (min-width: 768px) and (max-width: 1199px) {
+    margin-bottom: 20px;
+  }
 `;
 
 export const CategoryArrow = styled.button`
@@ -120,7 +128,6 @@ export const CategoryName = styled.span`
   white-space: ${({ $wrap }) => ($wrap ? "normal" : "nowrap")};
   font-weight: 400;
   font-size: 12px;
-  line-height: 1.3;
   letter-spacing: 0.02em;
   color: #52555f;
   text-align: center;

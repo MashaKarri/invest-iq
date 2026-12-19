@@ -10,6 +10,12 @@ export const SummaryCard = styled.aside`
   border-radius: 14px 14px 14px 0;
   background: #f5f6fb;
   box-sizing: border-box;
+
+  @media (min-width: 768px) and (max-width: 1199px) {
+    position: absolute;
+    top: calc(100% + 40px);
+    left: 0;
+  }
 `;
 
 export const SummaryTitle = styled.div`

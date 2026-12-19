@@ -11,6 +11,10 @@ export const Tabs = styled.div`
   border-radius: 18px 18px 0 0;
   background: #f2f5fc;
   flex-shrink: 0;
+
+  @media (min-width: 768px) and (max-width: 1199px) {
+    margin-left: -30px;
+  }
 `;
 
 export const Tab = styled.button`
@@ -42,6 +46,12 @@ export const TransactionForm = styled.div`
   gap: 15px;
   padding: 25px 0 61px;
   flex-shrink: 0;
+
+  @media (min-width: 768px) and (max-width: 1199px) {
+    grid-template-columns: auto minmax(0, 1fr);
+    gap: 30px;
+    padding: 28px 0 48px;
+  }
 `;
 
 export const DateInput = styled.div`
@@ -83,6 +93,11 @@ export const DateInput = styled.div`
     opacity: 0;
     pointer-events: none;
   }
+
+  @media (min-width: 768px) and (max-width: 1199px) {
+    grid-column: 1;
+    grid-row: 1;
+  }
 `;
 
 export const FieldsGroup = styled.div`
@@ -112,6 +127,12 @@ export const FieldsGroup = styled.div`
 
   > * + * {
     border-left: 2px solid #f5f6fb;
+  }
+
+  @media (min-width: 768px) and (max-width: 1199px) {
+    grid-column: 2;
+    grid-row: 1;
+    grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr) minmax(75px, 0.6fr);
   }
 `;
 
@@ -282,6 +303,13 @@ export const FormButton = styled.button`
     opacity: 0.7;
     cursor: not-allowed;
   }
+
+  @media (min-width: 768px) and (max-width: 1199px) {
+    grid-column: 2;
+    grid-row: 2;
+    justify-self: start;
+    min-width: 125px;
+  }
 `;
 
 export const ClearButton = styled.button`
@@ -296,4 +324,11 @@ export const ClearButton = styled.button`
   letter-spacing: 0.02em;
   white-space: nowrap;
   cursor: pointer;
+
+  @media (min-width: 768px) and (max-width: 1199px) {
+    grid-column: 2;
+    grid-row: 2;
+    justify-self: start;
+    margin-left: 145px;
+  }
 `;

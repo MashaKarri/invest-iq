@@ -58,6 +58,16 @@ export const AuthContent = styled.main`
     border-radius: 0 0 0 120px;
     z-index: 0;
   }
+
+  @media (min-width: 768px) and (max-width: 1199px) {
+    height: auto;
+    min-height: calc(100vh - 56px);
+    padding: 60px 30px 70px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 50px;
+  }
 `;
 
 export const BrandSection = styled.div`
@@ -84,6 +94,23 @@ export const BrandSection = styled.div`
     letter-spacing: 0.18em;
     color: #52555f;
   }
+
+  @media (min-width: 768px) and (max-width: 1199px) {
+    position: relative;
+    left: auto;
+    top: auto;
+    transform: none;
+    width: 100%;
+    text-align: center;
+
+    h1 {
+      font-size: 102px;
+    }
+
+    p {
+      margin-top: 9px;
+    }
+  }
 `;
 
 export const AuthCard = styled.section`
@@ -98,6 +125,13 @@ export const AuthCard = styled.section`
   box-shadow: 0 10px 60px 0 rgba(170, 178, 197, 0.2);
   background: #fff;
   border-radius: 30px;
+
+  @media (min-width: 768px) and (max-width: 1199px) {
+    position: relative;
+    right: auto;
+    top: auto;
+    transform: none;
+  }
 `;
 
 export const AuthText = styled.p`

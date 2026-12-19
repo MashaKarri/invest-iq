@@ -12,6 +12,11 @@ export const TransactionsTable = styled.div`
   background: #ffffff;
   overflow: hidden;
   box-sizing: border-box;
+
+  @media (min-width: 768px) and (max-width: 1199px) {
+    height: 382px;
+    min-height: 382px;
+  }
 `;
 
 export const TableHeader = styled.div`
@@ -44,6 +49,10 @@ export const TableHeader = styled.div`
 
   span:last-child {
     text-align: right;
+  }
+
+  @media (min-width: 768px) and (max-width: 1199px) {
+    grid-template-columns: 0.9fr 1.8fr 1.3fr 1fr 40px;
   }
 `;
 
@@ -132,6 +141,10 @@ export const TableRow = styled.div`
       background: #f5f6fb;
       box-sizing: border-box;
     }
+  }
+
+  @media (min-width: 768px) and (max-width: 1199px) {
+    grid-template-columns: 0.9fr 1.8fr 1.3fr 1fr 40px;
   }
 `;
 

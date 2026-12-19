@@ -190,7 +190,6 @@ function HomePage() {
     setIsSubmitting(true);
 
     try {
-      // Даємо браузеру можливість показати індикатор завантаження
       await new Promise((resolve) => requestAnimationFrame(resolve));
 
       dispatch(addTransaction(newTransaction));
