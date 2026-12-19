@@ -108,6 +108,7 @@ function ReportCategories({
               key={category.value}
               type="button"
               $lastRow={!isIncome && index >= 6}
+              $mobileLastRow={!isIncome && index >= 9}
               $active={selectedCategory === category.value}
               onClick={() => setSelectedCategory(category.value)}
               aria-pressed={selectedCategory === category.value}

@@ -10,6 +10,7 @@ import LoadingSpinner from "../LoadingSpinner/LoadingSpinner";
 
 import logo from "../../assets/logo.png";
 import { RxCross2 } from "react-icons/rx";
+import { IoExitOutline } from "react-icons/io5";
 
 import {
   HeaderWrapper,
@@ -72,7 +73,10 @@ function Header() {
 
           <Divider />
 
-          <HeaderLink onClick={() => setIsModalOpen(true)}>Вийти</HeaderLink>
+          <HeaderLink onClick={() => setIsModalOpen(true)}>
+            <span>Вийти</span>
+            <IoExitOutline className="logout-icon" />
+          </HeaderLink>
         </HeaderRight>
       </HeaderWrapper>
 

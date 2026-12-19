@@ -8,4 +8,8 @@ export const ReportsIcon = styled.img`
   opacity: 1;
   z-index: 1;
   pointer-events: none;
+
+  @media (max-width: 767px) {
+    display: none;
+  }
 `;

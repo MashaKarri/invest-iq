@@ -68,6 +68,16 @@ export const AuthContent = styled.main`
     align-items: center;
     gap: 50px;
   }
+
+  @media (max-width: 767px) {
+    height: auto;
+    min-height: calc(100vh - 56px);
+    padding: 62px 10px 76px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 50px;
+  }
 `;
 
 export const BrandSection = styled.div`
@@ -111,6 +121,23 @@ export const BrandSection = styled.div`
       margin-top: 9px;
     }
   }
+
+  @media (max-width: 767px) {
+    position: relative;
+    left: auto;
+    top: auto;
+    transform: none;
+    width: 100%;
+
+    h1 {
+      font-size: 64px;
+    }
+
+    p {
+      margin-top: 16px;
+      font-size: 13px;
+    }
+  }
 `;
 
 export const AuthCard = styled.section`
@@ -132,6 +159,16 @@ export const AuthCard = styled.section`
     top: auto;
     transform: none;
   }
+
+  @media (max-width: 767px) {
+    position: relative;
+    top: auto;
+    right: auto;
+    transform: none;
+    width: 100%;
+    max-width: 436px;
+    padding: 40px 29px;
+  }
 `;
 
 export const AuthText = styled.p`
@@ -140,6 +177,12 @@ export const AuthText = styled.p`
   font-weight: 400;
   letter-spacing: 0.04em;
   color: #52555f;
+
+  @media (max-width: 767px) {
+    &.google-text {
+      text-align: center;
+    }
+  }
 `;
 
 export const GoogleButton = styled.button`

@@ -11,6 +11,13 @@ export const CategoriesCard = styled.section`
   @media (min-width: 768px) and (max-width: 1199px) {
     padding: 20px 21px 30px;
   }
+
+  @media (max-width: 767px) {
+    padding: 8px 0 12px;
+    background: transparent;
+    border-radius: 0;
+    box-shadow: none;
+  }
 `;
 
 export const CategoriesTabs = styled.div`
@@ -21,6 +28,11 @@ export const CategoriesTabs = styled.div`
   margin-bottom: 25px;
 
   @media (min-width: 768px) and (max-width: 1199px) {
+    margin-bottom: 20px;
+  }
+
+  @media (max-width: 767px) {
+    gap: 15px;
     margin-bottom: 20px;
   }
 `;
@@ -60,6 +72,20 @@ export const CategoriesGrid = styled.div`
       column-gap: 20px;
       row-gap: 0;
     `}
+
+  @media (max-width: 767px) {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    column-gap: 15px;
+    row-gap: 41px;
+
+    ${({ $income }) =>
+      $income &&
+      `
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        column-gap: 10px;
+        row-gap: 0;
+      `}
+  }
 `;
 
 export const CategoryItem = styled.button`
@@ -80,6 +106,25 @@ export const CategoryItem = styled.button`
     `
       transform: translateX(52px);
     `}
+
+  @media (max-width: 767px) {
+    gap: 11px;
+    transform: none;
+
+    ${({ $mobileLastRow }) =>
+      $mobileLastRow &&
+      `
+        &:nth-child(10) {
+          grid-column: 1 / 2;
+          transform: translateX(52%);
+        }
+
+        &:nth-child(11) {
+          grid-column: 2 / 3;
+          transform: translateX(52%);
+        }
+      `}
+  }
 `;
 
 export const CategoryAmount = styled.span`
@@ -131,4 +176,10 @@ export const CategoryName = styled.span`
   letter-spacing: 0.02em;
   color: #52555f;
   text-align: center;
+
+  @media (max-width: 767px) {
+    max-width: 96px;
+    white-space: normal;
+    line-height: 1.2;
+  }
 `;

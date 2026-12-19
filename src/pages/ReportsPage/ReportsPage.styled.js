@@ -16,8 +16,15 @@ export const ReportsBackground = styled.main`
     width: 100%;
     height: 53%;
     min-height: 582px;
-    background: #f2f5fc;
+    background: #f5f6fb;
     border-radius: 0 0 0 120px;
+  }
+
+  @media (max-width: 767px) {
+    &::before {
+      height: 342px;
+      min-height: 342px;
+    }
   }
 `;
 
@@ -36,6 +43,10 @@ export const ReportsContent = styled.div`
   @media (min-width: 768px) and (max-width: 1199px) {
     padding: 40px 54px 76px;
   }
+
+  @media (max-width: 767px) {
+    padding: 16px 20px 52px;
+  }
 `;
 
 export const ReportsToolbar = styled.div`
@@ -48,6 +59,13 @@ export const ReportsToolbar = styled.div`
 
   @media (min-width: 768px) and (max-width: 1199px) {
     gap: 15px;
+  }
+
+  @media (max-width: 767px) {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 16px;
+    margin-bottom: 0;
   }
 `;
 
@@ -62,9 +80,20 @@ export const BackLink = styled(Link)`
   letter-spacing: 0.04em;
   white-space: nowrap;
 
-  span {
+  span:first-child {
     color: #ff751d;
     font-size: 24px;
+    display: flex;
+    align-items: center;
+  }
+
+  @media (max-width: 767px) {
+    align-self: flex-start;
+    gap: 0;
+
+    span:last-child {
+      display: none;
+    }
   }
 `;
 
@@ -75,6 +104,13 @@ export const BalanceGroup = styled.div`
 
   @media (min-width: 768px) and (max-width: 1199px) {
     gap: 20px;
+  }
+
+  @media (max-width: 767px) {
+    order: 2;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
   }
 `;
 
@@ -100,6 +136,13 @@ export const BalanceValue = styled.div`
   font-size: 12px;
   letter-spacing: 0.02em;
   white-space: nowrap;
+
+  @media (max-width: 767px) {
+    width: 100%;
+    max-width: 183px;
+    border-radius: 22px;
+    background: transparent;
+  }
 `;
 
 export const PeriodSection = styled.div`
@@ -107,6 +150,10 @@ export const PeriodSection = styled.div`
   flex-direction: column;
   align-items: center;
   gap: 7px;
+
+  @media (max-width: 767px) {
+    order: 1;
+  }
 `;
 
 export const PeriodLabel = styled.span`
@@ -132,6 +179,10 @@ export const PeriodValue = styled.div`
 
   @media (min-width: 768px) and (max-width: 1199px) {
     gap: 12px;
+  }
+
+  @media (max-width: 767px) {
+    gap: 20px;
   }
 `;
 
@@ -162,6 +213,14 @@ export const TotalsCard = styled.div`
   border-radius: 30px;
   background: #ffffff;
   box-shadow: 0 10px 60px 0 rgba(170, 178, 197, 0.2);
+
+  @media (max-width: 767px) {
+    min-height: 85px;
+    padding: 20px 14px;
+    gap: 0;
+    border-radius: 20px;
+    box-shadow: 5px 10px 20px 0 rgba(170, 178, 197, 0.4);
+  }
 `;
 
 export const TotalItem = styled.div`
@@ -172,6 +231,19 @@ export const TotalItem = styled.div`
   & + & {
     padding-left: 20px;
     border-left: 1px solid #eeeeee;
+  }
+
+  @media (max-width: 767px) {
+    flex: 1;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+
+    & + & {
+      padding-left: 0;
+      border-left: 1px solid #e0e5eb;
+    }
   }
 `;
 
@@ -201,6 +273,14 @@ export const ChartCard = styled.section`
 
   @media (min-width: 768px) and (max-width: 1199px) {
     padding: 25px 15px 19px;
+  }
+
+  @media (max-width: 767px) {
+    height: ${({ $mobileHeight }) => `${$mobileHeight || 280}px`};
+    padding: 16px 12px 16px;
+    border-radius: 20px;
+    box-shadow: none;
+    background: transparent;
   }
 `;
 

@@ -1,4 +1,4 @@
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { useSelector } from "react-redux";
 
 import { Bar } from "react-chartjs-2";
@@ -186,10 +186,108 @@ const chartOptions = {
   },
 };
 
+const mobileChartOptions = {
+  indexAxis: "y",
+  responsive: true,
+  maintainAspectRatio: false,
+
+  animations: {
+    x: {
+      from: (context) => context.chart.scales.x.getPixelForValue(0),
+      duration: 700,
+      easing: "easeOutQuart",
+    },
+    y: {
+      duration: 0,
+    },
+  },
+
+  plugins: {
+    legend: {
+      display: false,
+    },
+
+    tooltip: {
+      enabled: false,
+    },
+
+    datalabels: {
+      display: true,
+      anchor: "end",
+      align: "right",
+      offset: 6,
+      color: "#52555f",
+      font: {
+        size: 10,
+        family: "Roboto",
+        weight: "400",
+      },
+      formatter: (value) => `${value.toLocaleString("uk-UA")} грн`,
+    },
+  },
+
+  layout: {
+    padding: {
+      top: 4,
+      right: 68,
+      bottom: 4,
+      left: 0,
+    },
+  },
+
+  scales: {
+    x: {
+      beginAtZero: true,
+      grid: {
+        display: false,
+      },
+      border: {
+        display: false,
+      },
+      ticks: {
+        display: false,
+      },
+    },
+
+    y: {
+      grid: {
+        display: false,
+      },
+      border: {
+        display: false,
+      },
+      ticks: {
+        mirror: true,
+        labelOffset: -18,
+        color: "#52555f",
+        font: {
+          size: 10,
+          family: "Roboto",
+          weight: "400",
+        },
+      },
+    },
+  },
+};
+
 function ReportsPage() {
   const transactions = useSelector(selectTransactions);
   const user = useSelector(selectUser);
   const currentBalance = useSelector(selectCurrentBalance);
+
+  const [isMobile, setIsMobile] = useState(() =>
+    typeof window !== "undefined" ? window.innerWidth <= 767 : false,
+  );
+
+  useEffect(() => {
+    const mediaQuery = window.matchMedia("(max-width: 767px)");
+    const handleChange = (event) => setIsMobile(event.matches);
+
+    setIsMobile(mediaQuery.matches);
+    mediaQuery.addEventListener("change", handleChange);
+
+    return () => mediaQuery.removeEventListener("change", handleChange);
+  }, []);
 
   const [selectedPeriod, setSelectedPeriod] = useState(() => {
     const today = new Date();
@@ -263,18 +361,30 @@ function ReportsPage() {
           index % 2 === 0 ? "#ff751d" : "#ffdac0",
         ),
 
-        borderRadius: {
-          topLeft: 10,
-          topRight: 10,
-          bottomLeft: 0,
-          bottomRight: 0,
-        },
+        borderRadius: isMobile
+          ? {
+              topLeft: 0,
+              topRight: 10,
+              bottomLeft: 0,
+              bottomRight: 10,
+            }
+          : {
+              topLeft: 10,
+              topRight: 10,
+              bottomLeft: 0,
+              bottomRight: 0,
+            },
 
         borderSkipped: false,
-        maxBarThickness: 38,
+        maxBarThickness: isMobile ? 16 : 38,
       },
     ],
   };
+
+  const mobileChartHeight = Math.max(
+    240,
+    selectedTransactions.length * 46 + 24,
+  );
 
   const periodMonth = monthNames[selectedPeriod.month];
   const periodYear = selectedPeriod.year;
@@ -298,7 +408,7 @@ function ReportsPage() {
               <span>
                 <IoIosArrowRoundBack />
               </span>
-              Повернутися на головну
+              <span>Повернутися на головну</span>
             </BackLink>
 
             <BalanceGroup>
@@ -362,17 +472,21 @@ function ReportsPage() {
             transactions={monthlyTransactions}
           />
 
-          <ChartCard>
+          <ChartCard $mobileHeight={mobileChartHeight}>
             {selectedTransactions.length > 0 ? (
               <ChartWrapper>
-                <Bar data={chartData} options={chartOptions} />
+                <Bar
+                  key={isMobile ? "mobile" : "desktop"}
+                  data={chartData}
+                  options={isMobile ? mobileChartOptions : chartOptions}
+                />
               </ChartWrapper>
             ) : (
               <p
                 style={{
                   textAlign: "center",
                   color: "#52555f",
-                  paddingTop: "150px",
+                  paddingTop: isMobile ? "90px" : "150px",
                 }}
               >
                 За цей місяць операцій у вибраній категорії немає

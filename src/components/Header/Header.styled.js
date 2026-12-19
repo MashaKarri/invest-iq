@@ -13,6 +13,10 @@ export const HeaderWrapper = styled.header`
   @media (min-width: 768px) and (max-width: 1199px) {
     padding: 12px 24px;
   }
+
+  @media (max-width: 767px) {
+    padding: 12px 19px;
+  }
 `;
 
 export const Logo = styled.div`
@@ -45,6 +49,10 @@ export const HeaderRight = styled.div`
   font-size: 12px;
   letter-spacing: 0.04em;
   color: #52555f;
+
+  @media (max-width: 767px) {
+    gap: 15px;
+  }
 `;
 
 export const Avatar = styled.div`
@@ -63,6 +71,10 @@ export const Avatar = styled.div`
 export const UserName = styled.span`
   margin-left: 10px;
   white-space: nowrap;
+
+  @media (max-width: 767px) {
+    display: none;
+  }
 `;
 
 export const Divider = styled.div`
@@ -71,6 +83,10 @@ export const Divider = styled.div`
   background-color: #e0e5eb;
   margin-left: 20px;
   margin-right: 20px;
+
+  @media (max-width: 767px) {
+    display: none;
+  }
 `;
 
 export const HeaderLink = styled.button`
@@ -81,6 +97,21 @@ export const HeaderLink = styled.button`
   font-size: 12px;
   letter-spacing: 0.04em;
   color: #52555f;
+
+  .logout-icon {
+    display: none;
+  }
+
+  @media (max-width: 767px) {
+    span {
+      display: none;
+    }
+
+    .logout-icon {
+      display: block;
+      font-size: 16px;
+    }
+  }
 `;
 
 export const ModalOverlay = styled.div`

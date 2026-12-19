@@ -196,7 +196,7 @@ function AuthPage() {
         </BrandSection>
 
         <AuthCard>
-          <AuthText>
+          <AuthText className="google-text">
             Ви можете авторизуватися за допомогою акаунта Google
           </AuthText>
 
