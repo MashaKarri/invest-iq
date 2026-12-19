@@ -39,6 +39,8 @@ export const BalanceValue = styled.div`
   white-space: nowrap;
   margin-right: 15px;
   box-sizing: border-box;
+  font-variant-numeric: tabular-nums;
+  font-feature-settings: "tnum";
   cursor: pointer;
 
   input {

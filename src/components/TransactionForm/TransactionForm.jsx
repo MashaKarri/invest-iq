@@ -38,6 +38,7 @@ function TransactionForm({
   formatDate,
   handleAddTransaction,
   handleClearForm,
+  isSubmitting,
 }) {
   return (
     <>
@@ -142,8 +143,19 @@ function TransactionForm({
           </AmountField>
         </FieldsGroup>
 
-        <FormButton type="button" onClick={handleAddTransaction}>
-          ВВЕСТИ
+        <FormButton
+          type="button"
+          onClick={handleAddTransaction}
+          disabled={isSubmitting}
+        >
+          {isSubmitting ? (
+            <>
+              <span className="spinner" />
+              ЗБЕРЕЖЕННЯ...
+            </>
+          ) : (
+            "ВВЕСТИ"
+          )}
         </FormButton>
 
         <ClearButton type="button" onClick={handleClearForm}>

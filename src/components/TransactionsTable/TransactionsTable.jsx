@@ -1,10 +1,19 @@
+import { useState, useRef } from "react";
 import { IoTrashOutline } from "react-icons/io5";
+import { RxCross2 } from "react-icons/rx";
 
 import {
   TransactionsTable as TransactionsTableStyled,
   TableHeader,
   TransactionsBody,
   TableRow,
+  ModalOverlay,
+  DeleteModal,
+  CloseButton,
+  ModalText,
+  ModalButtons,
+  ConfirmButton,
+  CancelButton,
 } from "./TransactionsTable.styled.js";
 
 function TransactionsTable({
@@ -14,6 +23,29 @@ function TransactionsTable({
   formatAmount,
   handleDeleteTransaction,
 }) {
+  const [transactionToDelete, setTransactionToDelete] = useState(null);
+  const [isDeleting, setIsDeleting] = useState(false);
+
+  const isDeletingRef = useRef(false);
+
+  const handleConfirmDelete = async () => {
+    if (isDeletingRef.current || transactionToDelete === null) return;
+
+    isDeletingRef.current = true;
+    setIsDeleting(true);
+
+    try {
+      await new Promise((resolve) => requestAnimationFrame(resolve));
+
+      handleDeleteTransaction(transactionToDelete);
+
+      setTransactionToDelete(null);
+    } finally {
+      isDeletingRef.current = false;
+      setIsDeleting(false);
+    }
+  };
+
   return (
     <TransactionsTableStyled>
       <TableHeader>
@@ -45,7 +77,7 @@ function TransactionsTable({
               type="button"
               className="delete-button"
               aria-label={`Видалити ${transaction.description}`}
-              onClick={() => handleDeleteTransaction(transaction.id)}
+              onClick={() => setTransactionToDelete(transaction.id)}
             >
               <IoTrashOutline />
             </button>
@@ -62,6 +94,44 @@ function TransactionsTable({
           </TableRow>
         ))}
       </TransactionsBody>
+
+      {transactionToDelete !== null && (
+        <ModalOverlay
+          onClick={() => {
+            if (!isDeleting) setTransactionToDelete(null);
+          }}
+        >
+          <DeleteModal onClick={(event) => event.stopPropagation()}>
+            <CloseButton
+              type="button"
+              onClick={() => setTransactionToDelete(null)}
+              disabled={isDeleting}
+            >
+              <RxCross2 />
+            </CloseButton>
+
+            <ModalText>Ви впевнені?</ModalText>
+
+            <ModalButtons>
+              <ConfirmButton
+                type="button"
+                onClick={handleConfirmDelete}
+                disabled={isDeleting}
+              >
+                {isDeleting ? "ВИДАЛЕННЯ..." : "ТАК"}
+              </ConfirmButton>
+
+              <CancelButton
+                type="button"
+                onClick={() => setTransactionToDelete(null)}
+                disabled={isDeleting}
+              >
+                НІ
+              </CancelButton>
+            </ModalButtons>
+          </DeleteModal>
+        </ModalOverlay>
+      )}
     </TransactionsTableStyled>
   );
 }

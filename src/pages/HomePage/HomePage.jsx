@@ -53,6 +53,9 @@ function HomePage() {
 
   const [isCategoryOpen, setIsCategoryOpen] = useState(false);
 
+  const [isSubmitting, setIsSubmitting] = useState(false);
+
+  const isSubmittingRef = useRef(false);
   const categoryRef = useRef(null);
   const dateRef = useRef(null);
 
@@ -129,7 +132,9 @@ function HomePage() {
     return `${sign}${Number(amount).toFixed(2)} грн.`;
   };
 
-  const handleAddTransaction = () => {
+  const handleAddTransaction = async () => {
+    if (isSubmittingRef.current) return;
+
     if (!selectedDate) {
       toast.error("Оберіть дату");
       return;
@@ -181,18 +186,29 @@ function HomePage() {
       userEmail: user.email,
     };
 
-    dispatch(addTransaction(newTransaction));
+    isSubmittingRef.current = true;
+    setIsSubmitting(true);
 
-    setSelectedDate("");
-    setDescription("");
-    setSelectedCategory("");
-    setAmount("");
+    try {
+      // Даємо браузеру можливість показати індикатор завантаження
+      await new Promise((resolve) => requestAnimationFrame(resolve));
 
-    toast.success(
-      activeTab === "expense"
-        ? "Витрату успішно додано"
-        : "Дохід успішно додано",
-    );
+      dispatch(addTransaction(newTransaction));
+
+      setSelectedDate("");
+      setDescription("");
+      setSelectedCategory("");
+      setAmount("");
+
+      toast.success(
+        activeTab === "expense"
+          ? "Витрату успішно додано"
+          : "Дохід успішно додано",
+      );
+    } finally {
+      isSubmittingRef.current = false;
+      setIsSubmitting(false);
+    }
   };
 
   const handleDeleteTransaction = (id) => {
@@ -299,6 +315,7 @@ function HomePage() {
               formatDate={formatDate}
               handleAddTransaction={handleAddTransaction}
               handleClearForm={handleClearForm}
+              isSubmitting={isSubmitting}
             />
 
             <ContentGrid>

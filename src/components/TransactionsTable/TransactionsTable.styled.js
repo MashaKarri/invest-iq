@@ -134,3 +134,98 @@ export const TableRow = styled.div`
     }
   }
 `;
+
+export const ModalOverlay = styled.div`
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(0, 0, 0, 0.45);
+`;
+
+export const DeleteModal = styled.div`
+  position: relative;
+  width: 380px;
+  min-height: 194px;
+  padding: 50px 57px 60px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  box-sizing: border-box;
+  background: #ffffff;
+  border-radius: 30px;
+`;
+
+export const CloseButton = styled.button`
+  position: absolute;
+  top: 20px;
+  right: 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  border: none;
+  background: transparent;
+  color: #52555f;
+  font-size: 20px;
+  cursor: pointer;
+
+  &:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+  }
+`;
+
+export const ModalText = styled.p`
+  margin: 0 0 20px;
+  color: #52555f;
+  font-size: 14px;
+  font-weight: 500;
+  letter-spacing: 0.02em;
+  text-align: center;
+`;
+
+export const ModalButtons = styled.div`
+  display: flex;
+  justify-content: center;
+  gap: 15px;
+  width: 100%;
+`;
+
+export const ConfirmButton = styled.button`
+  width: 125px;
+  height: 44px;
+  border: none;
+  border-radius: 16px;
+  background: #ff751d;
+  color: #ffffff;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  cursor: pointer;
+
+  &:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+  }
+`;
+
+export const CancelButton = styled.button`
+  width: 125px;
+  height: 44px;
+  border: 2px solid #f5f6fb;
+  border-radius: 16px;
+  background: transparent;
+  color: #52555f;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  cursor: pointer;
+
+  &:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+  }
+`;

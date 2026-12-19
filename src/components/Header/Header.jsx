@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, useRef } from "react";
 import { useDispatch, useSelector } from "react-redux";
 import { useNavigate } from "react-router-dom";
 import { toast } from "react-toastify";
@@ -32,8 +32,18 @@ function Header() {
   const navigate = useNavigate();
 
   const [isModalOpen, setIsModalOpen] = useState(false);
+  const [isLoggingOut, setIsLoggingOut] = useState(false);
 
-  const handleLogout = () => {
+  const isLoggingOutRef = useRef(false);
+
+  const handleLogout = async () => {
+    if (isLoggingOutRef.current) return;
+
+    isLoggingOutRef.current = true;
+    setIsLoggingOut(true);
+
+    await new Promise((resolve) => requestAnimationFrame(resolve));
+
     localStorage.removeItem("investiq-current-user");
 
     dispatch(logout());
@@ -74,9 +84,14 @@ function Header() {
             <ModalText>Ви дійсно хочете вийти?</ModalText>
 
             <ModalButtons>
-              <ConfirmButton onClick={handleLogout}>ТАК</ConfirmButton>
+              <ConfirmButton onClick={handleLogout} disabled={isLoggingOut}>
+                {isLoggingOut ? "ВИХІД..." : "ТАК"}
+              </ConfirmButton>
 
-              <CancelButton onClick={() => setIsModalOpen(false)}>
+              <CancelButton
+                onClick={() => setIsModalOpen(false)}
+                disabled={isLoggingOut}
+              >
                 НІ
               </CancelButton>
             </ModalButtons>

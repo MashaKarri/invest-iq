@@ -143,6 +143,11 @@ export const ConfirmButton = styled.button`
   font-weight: 700;
   letter-spacing: 0.02em;
   cursor: pointer;
+
+  &:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+  }
 `;
 
 export const CancelButton = styled.button`
@@ -156,4 +161,9 @@ export const CancelButton = styled.button`
   font-weight: 700;
   letter-spacing: 0.02em;
   cursor: pointer;
+
+  &:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+  }
 `;

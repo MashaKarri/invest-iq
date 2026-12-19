@@ -46,7 +46,10 @@ function BalanceSection({
             aria-label="Початковий баланс"
           />
         ) : (
-          `${currentBalance.toFixed(2)} UAH`
+          `${currentBalance.toLocaleString("uk-UA", {
+            minimumFractionDigits: 2,
+            maximumFractionDigits: 2,
+          })} UAH`
         )}
 
         {showBalanceTooltip && initialBalance === null && (
