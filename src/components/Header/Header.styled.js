@@ -134,6 +134,14 @@ export const LogoutModal = styled.div`
   align-items: center;
   background: #ffffff;
   border-radius: 30px;
+
+  @media (max-width: 767px) {
+    width: calc(100% - 40px);
+    max-width: 320px;
+    min-height: auto;
+    padding: 40px 20px 30px;
+    border-radius: 20px;
+  }
 `;
 
 export const CloseButton = styled.button`
