@@ -1,18 +1,18 @@
 import { createSlice } from "@reduxjs/toolkit";
 
-const getSavedBalance = () => {
+const getSavedBalances = () => {
   try {
-    const savedBalance = localStorage.getItem("investiq-balance");
+    const savedBalances = localStorage.getItem("investiq-balances");
 
-    return savedBalance ? JSON.parse(savedBalance) : null;
+    return savedBalances ? JSON.parse(savedBalances) : {};
   } catch {
-    localStorage.removeItem("investiq-balance");
-    return null;
+    localStorage.removeItem("investiq-balances");
+    return {};
   }
 };
 
 const initialState = {
-  initialBalance: getSavedBalance(),
+  balances: getSavedBalances(),
 };
 
 const balanceSlice = createSlice({
@@ -21,7 +21,9 @@ const balanceSlice = createSlice({
 
   reducers: {
     setInitialBalance(state, action) {
-      state.initialBalance = action.payload;
+      const { email, balance } = action.payload;
+
+      state.balances[email] = balance;
     },
   },
 });

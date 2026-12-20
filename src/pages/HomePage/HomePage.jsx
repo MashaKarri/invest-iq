@@ -10,6 +10,7 @@ import {
 import {
   selectTransactions,
   selectCurrentBalance,
+  selectInitialBalance,
 } from "../../redux/selectors/transactionsSelectors";
 
 import { selectUser } from "../../redux/selectors/authSelectors";
@@ -38,7 +39,7 @@ function HomePage() {
 
   const currentBalance = useSelector(selectCurrentBalance);
 
-  const initialBalance = useSelector((state) => state.balance.initialBalance);
+  const initialBalance = useSelector(selectInitialBalance);
 
   const [balanceInput, setBalanceInput] = useState("");
 
@@ -107,7 +108,12 @@ function HomePage() {
       return;
     }
 
-    dispatch(setInitialBalance(numericBalance));
+    dispatch(
+      setInitialBalance({
+        email: user.email,
+        balance: numericBalance,
+      }),
+    );
 
     setBalanceInput("");
 

@@ -1,3 +1,7 @@
+export const selectUser = (state) => state.auth.user;
+
+export const selectIsLoggedIn = (state) => state.auth.isLoggedIn;
+
 export const selectTransactions = (state) => state.transactions.transactions;
 
 export const selectExpenses = (state) =>
@@ -37,8 +41,18 @@ export const selectExpensesByCategory = (state) => {
   }, {});
 };
 
+export const selectInitialBalance = (state) => {
+  const userEmail = state.auth.user?.email;
+
+  if (!userEmail) return null;
+
+  return state.balance.balances[userEmail] ?? null;
+};
+
 export const selectCurrentBalance = (state) => {
-  if (state.balance.initialBalance === null) return 0;
+  const initialBalance = selectInitialBalance(state);
+
+  if (initialBalance === null) return 0;
 
   const userEmail = state.auth.user?.email;
 
@@ -54,5 +68,5 @@ export const selectCurrentBalance = (state) => {
     .filter((transaction) => transaction.type === "expense")
     .reduce((total, transaction) => total + transaction.amount, 0);
 
-  return state.balance.initialBalance + incomes - expenses;
+  return initialBalance + incomes - expenses;
 };

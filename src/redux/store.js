@@ -20,12 +20,8 @@ store.subscribe(() => {
     JSON.stringify(state.transactions.transactions),
   );
 
-  if (state.balance.initialBalance !== null) {
-    localStorage.setItem(
-      "investiq-balance",
-      JSON.stringify(state.balance.initialBalance),
-    );
-  } else {
-    localStorage.removeItem("investiq-balance");
-  }
+  localStorage.setItem(
+    "investiq-balances",
+    JSON.stringify(state.balance.balances),
+  );
 });
