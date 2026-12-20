@@ -9,7 +9,7 @@ export const FinanceIcon = styled.img`
   z-index: 1;
   pointer-events: none;
 
-  @media (min-width: 768px) and (max-width: 1024px) {
+  @media (min-width: 768px) and (max-width: 1199px) {
     display: none;
 
     &:nth-child(2),
