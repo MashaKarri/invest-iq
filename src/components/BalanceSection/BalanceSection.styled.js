@@ -15,6 +15,14 @@ export const BalanceSection = styled.div`
     gap: 0;
     padding-left: 116px;
   }
+
+  @media (max-width: 767px) {
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 24px;
+    padding-left: 0;
+  }
 `;
 
 export const BalanceLabel = styled.span`
@@ -27,6 +35,11 @@ export const BalanceLabel = styled.span`
 
   @media (min-width: 768px) and (max-width: 1199px) {
     margin-right: 20px;
+  }
+
+  @media (max-width: 767px) {
+    order: 2;
+    margin-right: 0;
   }
 `;
 
@@ -73,6 +86,21 @@ export const BalanceValue = styled.div`
     color: #000000;
     opacity: 1;
   }
+
+  @media (max-width: 767px) {
+    order: 3;
+    width: 100%;
+    max-width: 240px;
+    justify-content: center;
+    margin-right: 0;
+    border-radius: 22px;
+    text-align: center;
+
+    input {
+      width: 100%;
+      text-align: center;
+    }
+  }
 `;
 
 export const ConfirmButton = styled.button`
@@ -87,6 +115,13 @@ export const ConfirmButton = styled.button`
   color: rgba(82, 85, 95, 0.7);
   cursor: pointer;
   white-space: nowrap;
+
+  @media (max-width: 767px) {
+    order: 4;
+    width: 100%;
+    max-width: 240px;
+    border-radius: 22px;
+  }
 `;
 
 export const AccountsLink = styled.button`
@@ -115,6 +150,14 @@ export const AccountsLink = styled.button`
     position: static;
     transform: none;
     margin-left: auto;
+  }
+
+  @media (max-width: 767px) {
+    order: 1;
+    position: static;
+    transform: none;
+    margin: 0 0 8px;
+    gap: 10px;
   }
 `;
 
@@ -155,6 +198,29 @@ export const BalanceTooltip = styled.div`
     background: inherit;
     background-size: 292px 200px;
     background-position: -52px 17px;
+  }
+
+  @media (max-width: 767px) {
+    left: 50%;
+    transform: translateX(-50%);
+    width: calc(100vw - 32px);
+    max-width: 292px;
+    padding: 20px;
+
+    @keyframes tooltipAppear {
+      from {
+        transform: translate(-50%, -10px);
+      }
+
+      to {
+        transform: translate(-50%, 0);
+      }
+    }
+
+    &::before {
+      left: 50%;
+      transform: translateX(-50%);
+    }
   }
 `;
 

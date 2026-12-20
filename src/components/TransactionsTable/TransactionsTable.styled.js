@@ -17,6 +17,13 @@ export const TransactionsTable = styled.div`
     height: 382px;
     min-height: 382px;
   }
+
+  @media (max-width: 767px) {
+    height: auto;
+    min-height: 0;
+    max-height: 360px;
+    border-radius: 14px;
+  }
 `;
 
 export const TableHeader = styled.div`
@@ -53,6 +60,10 @@ export const TableHeader = styled.div`
 
   @media (min-width: 768px) and (max-width: 1199px) {
     grid-template-columns: 0.9fr 1.8fr 1.3fr 1fr 40px;
+  }
+
+  @media (max-width: 767px) {
+    display: none;
   }
 `;
 
@@ -146,6 +157,54 @@ export const TableRow = styled.div`
   @media (min-width: 768px) and (max-width: 1199px) {
     grid-template-columns: 0.9fr 1.8fr 1.3fr 1fr 40px;
   }
+
+  @media (max-width: 767px) {
+    grid-template-columns: auto 1fr auto 32px;
+    grid-template-rows: auto auto;
+    column-gap: 10px;
+    row-gap: 4px;
+    padding: 10px 12px;
+
+    &:has(span:nth-child(2):empty) {
+      display: none;
+    }
+
+    span:nth-child(1) {
+      grid-column: 1;
+      grid-row: 2;
+      font-size: 10px;
+      color: rgba(82, 85, 95, 0.7);
+    }
+
+    span:nth-child(2) {
+      grid-column: 1 / 3;
+      grid-row: 1;
+      font-size: 13px;
+      font-weight: 700;
+      color: #52555f;
+    }
+
+    .category {
+      grid-column: 2;
+      grid-row: 2;
+      text-align: left;
+      font-size: 10px;
+      color: rgba(82, 85, 95, 0.7);
+    }
+
+    .amount {
+      grid-column: 3;
+      grid-row: 1 / 3;
+      font-size: 12px;
+      align-self: center;
+    }
+
+    .delete-button {
+      grid-column: 4;
+      grid-row: 1 / 3;
+      justify-content: center;
+    }
+  }
 `;
 
 export const ModalOverlay = styled.div`
@@ -156,6 +215,10 @@ export const ModalOverlay = styled.div`
   align-items: center;
   justify-content: center;
   background: rgba(0, 0, 0, 0.45);
+
+  @media (max-width: 767px) {
+    padding: 16px;
+  }
 `;
 
 export const DeleteModal = styled.div`
@@ -169,6 +232,14 @@ export const DeleteModal = styled.div`
   box-sizing: border-box;
   background: #ffffff;
   border-radius: 30px;
+
+  @media (max-width: 767px) {
+    width: 100%;
+    max-width: 320px;
+    min-height: auto;
+    padding: 40px 20px 30px;
+    border-radius: 20px;
+  }
 `;
 
 export const CloseButton = styled.button`

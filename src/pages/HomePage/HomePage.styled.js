@@ -25,6 +25,14 @@ export const HomeBackground = styled.main`
     border-radius: 0 0 0 120px;
     pointer-events: none;
   }
+
+  @media (max-width: 767px) {
+    &::before {
+      height: 286px;
+      min-height: 286px;
+      border-radius: 0 0 0 100px;
+    }
+  }
 `;
 
 export const HomeContent = styled.div`
@@ -43,6 +51,10 @@ export const HomeContent = styled.div`
   @media (min-width: 768px) and (max-width: 1199px) {
     max-width: 900px;
     padding: 35px 51px 375px;
+  }
+
+  @media (max-width: 767px) {
+    padding: 60px 16px 32px;
   }
 `;
 
@@ -64,6 +76,12 @@ export const MainCard = styled.section`
     min-height: auto;
     padding: 0 30px 40px;
   }
+
+  @media (max-width: 767px) {
+    min-height: auto;
+    padding: 0 14px 20px;
+    border-radius: 20px;
+  }
 `;
 
 export const ContentGrid = styled.div`
@@ -76,6 +94,12 @@ export const ContentGrid = styled.div`
 
   @media (min-width: 768px) and (max-width: 1199px) {
     grid-template-columns: minmax(0, 1fr);
+    min-height: auto;
+  }
+
+  @media (max-width: 767px) {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 20px;
     min-height: auto;
   }
 `;

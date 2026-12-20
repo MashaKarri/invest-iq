@@ -16,6 +16,13 @@ export const SummaryCard = styled.aside`
     top: calc(100% + 40px);
     left: 0;
   }
+
+  @media (max-width: 767px) {
+    position: static;
+    width: 100%;
+    height: auto;
+    border-radius: 14px;
+  }
 `;
 
 export const SummaryTitle = styled.div`
