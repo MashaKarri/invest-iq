@@ -50,11 +50,11 @@ export const selectInitialBalance = (state) => {
 };
 
 export const selectCurrentBalance = (state) => {
-  const initialBalance = selectInitialBalance(state);
-
-  if (initialBalance === null) return 0;
+  const initialBalance = selectInitialBalance(state) ?? 0;
 
   const userEmail = state.auth.user?.email;
+
+  if (!userEmail) return 0;
 
   const transactions = state.transactions.transactions.filter(
     (transaction) => transaction.userEmail === userEmail,

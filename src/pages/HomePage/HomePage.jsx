@@ -166,7 +166,7 @@ function HomePage() {
     if (activeTab === "expense") {
       const availableBalance = Number(currentBalance.toFixed(2));
 
-      if (initialBalance === null || availableBalance <= 0) {
+      if (availableBalance <= 0) {
         toast.error("Недостатньо коштів на рахунку");
         return;
       }

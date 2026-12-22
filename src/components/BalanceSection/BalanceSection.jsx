@@ -1,5 +1,4 @@
 import { MdBarChart } from "react-icons/md";
-
 import { useNavigate } from "react-router-dom";
 
 import {
@@ -24,19 +23,22 @@ function BalanceSection({
 }) {
   const navigate = useNavigate();
 
+  const showInitialBalanceInput =
+    initialBalance === null && currentBalance === 0;
+
   return (
     <BalanceSectionStyled>
       <BalanceLabel>Баланс:</BalanceLabel>
 
       <BalanceValue
         onMouseEnter={() => {
-          if (initialBalance === null) {
+          if (showInitialBalanceInput) {
             setShowBalanceTooltip(true);
           }
         }}
         onMouseLeave={() => setShowBalanceTooltip(false)}
       >
-        {initialBalance === null ? (
+        {showInitialBalanceInput ? (
           <input
             type="text"
             inputMode="decimal"
@@ -52,7 +54,7 @@ function BalanceSection({
           })} UAH`
         )}
 
-        {showBalanceTooltip && initialBalance === null && (
+        {showBalanceTooltip && showInitialBalanceInput && (
           <BalanceTooltip>
             <TooltipTitle>
               Привіт! Для початку роботи внесіть свій поточний баланс рахунку!
@@ -65,7 +67,7 @@ function BalanceSection({
         )}
       </BalanceValue>
 
-      {initialBalance === null && (
+      {showInitialBalanceInput && (
         <ConfirmButton type="button" onClick={handleConfirmBalance}>
           ПІДТВЕРДИТИ
         </ConfirmButton>
