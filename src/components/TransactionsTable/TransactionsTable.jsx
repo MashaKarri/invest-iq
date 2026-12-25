@@ -72,7 +72,11 @@ function TransactionsTable({
                 transaction.type === "income" ? "income" : "expense"
               }`}
             >
-              {formatAmount(transaction.amount, transaction.type)}
+              {formatAmount(
+                transaction.amount,
+                transaction.type,
+                transaction.currency || "UAH",
+              )}
             </span>
 
             <button

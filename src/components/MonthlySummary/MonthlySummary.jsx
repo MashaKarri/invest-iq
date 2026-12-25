@@ -7,7 +7,7 @@ import {
   SummaryAmount,
 } from "./MonthlySummary.styled.js";
 
-function MonthlySummary({ monthlySummary }) {
+function MonthlySummary({ monthlySummary, displayCurrency }) {
   return (
     <SummaryCard>
       <SummaryTitle>ЗВЕДЕННЯ</SummaryTitle>
@@ -21,7 +21,8 @@ function MonthlySummary({ monthlySummary }) {
               {item.amount.toLocaleString("uk-UA", {
                 minimumFractionDigits: 2,
                 maximumFractionDigits: 2,
-              })}
+              })}{" "}
+              {displayCurrency}
             </SummaryAmount>
           </SummaryRow>
         ))}

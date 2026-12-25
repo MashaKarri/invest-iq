@@ -22,6 +22,8 @@ import { selectTransactions } from "../../redux/selectors/transactionsSelectors"
 import { selectUser } from "../../redux/selectors/authSelectors";
 import { selectCurrentBalance } from "../../redux/selectors/transactionsSelectors";
 
+import { convertCurrency } from "../../helpers/currencyHelpers";
+
 import ReportsBackgroundIcons from "../../components/ReportsBackground/ReportsBackground";
 
 import {
@@ -275,6 +277,20 @@ function ReportsPage() {
   const user = useSelector(selectUser);
   const currentBalance = useSelector(selectCurrentBalance);
 
+  const rates = useSelector((state) => state.currency.rates);
+
+  const displayCurrency = useSelector(
+    (state) => state.currency.displayCurrency,
+  );
+
+  const convertAmount = (transaction) =>
+    convertCurrency(
+      transaction.amount,
+      transaction.currency || "UAH",
+      displayCurrency,
+      rates,
+    ) ?? 0;
+
   const [isMobile, setIsMobile] = useState(() =>
     typeof window !== "undefined" ? window.innerWidth <= 767 : false,
   );
@@ -336,11 +352,11 @@ function ReportsPage() {
 
   const totalExpenses = monthlyTransactions
     .filter((transaction) => transaction.type === "expense")
-    .reduce((total, transaction) => total + transaction.amount, 0);
+    .reduce((total, transaction) => total + convertAmount(transaction), 0);
 
   const totalIncomes = monthlyTransactions
     .filter((transaction) => transaction.type === "income")
-    .reduce((total, transaction) => total + transaction.amount, 0);
+    .reduce((total, transaction) => total + convertAmount(transaction), 0);
 
   const selectedTransactions = monthlyTransactions
     .filter(
@@ -348,14 +364,16 @@ function ReportsPage() {
         transaction.type === activeTab &&
         transaction.categoryValue === selectedCategory,
     )
-    .sort((a, b) => b.amount - a.amount);
+    .sort((a, b) => convertAmount(b) - convertAmount(a));
 
   const chartData = {
     labels: selectedTransactions.map((transaction) => transaction.description),
 
     datasets: [
       {
-        data: selectedTransactions.map((transaction) => transaction.amount),
+        data: selectedTransactions.map((transaction) =>
+          convertAmount(transaction),
+        ),
 
         backgroundColor: selectedTransactions.map((_, index) =>
           index % 2 === 0 ? "#ff751d" : "#ffdac0",
@@ -395,6 +413,25 @@ function ReportsPage() {
     setSelectedCategory(tab === "expense" ? "food" : "salary");
   };
 
+  const reportChartOptions = useMemo(() => {
+    const createOptions = (options) => ({
+      ...options,
+      plugins: {
+        ...options.plugins,
+        datalabels: {
+          ...options.plugins.datalabels,
+          formatter: (value) =>
+            `${value.toLocaleString("uk-UA")} ${displayCurrency}`,
+        },
+      },
+    });
+
+    return {
+      desktop: createOptions(chartOptions),
+      mobile: createOptions(mobileChartOptions),
+    };
+  }, [displayCurrency]);
+
   return (
     <>
       <Header />
@@ -414,7 +451,9 @@ function ReportsPage() {
             <BalanceGroup>
               <BalanceLabel>Баланс:</BalanceLabel>
 
-              <BalanceValue>{formatAmount(currentBalance)} UAH</BalanceValue>
+              <BalanceValue>
+                {formatAmount(currentBalance)} {displayCurrency}
+              </BalanceValue>
             </BalanceGroup>
 
             <PeriodSection>
@@ -451,7 +490,7 @@ function ReportsPage() {
               <TotalLabel>Витрати:</TotalLabel>
 
               <TotalAmount $type="expense">
-                - {formatAmount(totalExpenses)} грн.
+                - {formatAmount(totalExpenses)} {displayCurrency}
               </TotalAmount>
             </TotalItem>
 
@@ -459,17 +498,19 @@ function ReportsPage() {
               <TotalLabel>Доходи:</TotalLabel>
 
               <TotalAmount $type="income">
-                + {formatAmount(totalIncomes)} грн.
+                + {formatAmount(totalIncomes)} {displayCurrency}
               </TotalAmount>
             </TotalItem>
           </TotalsCard>
 
           <ReportCategories
             activeTab={activeTab}
-            setActiveTab={handleTabChange}
+            setActiveTab={setActiveTab}
             selectedCategory={selectedCategory}
             setSelectedCategory={setSelectedCategory}
             transactions={monthlyTransactions}
+            rates={rates}
+            displayCurrency={displayCurrency}
           />
 
           <ChartCard $mobileHeight={mobileChartHeight}>
@@ -478,7 +519,11 @@ function ReportsPage() {
                 <Bar
                   key={isMobile ? "mobile" : "desktop"}
                   data={chartData}
-                  options={isMobile ? mobileChartOptions : chartOptions}
+                  options={
+                    isMobile
+                      ? reportChartOptions.mobile
+                      : reportChartOptions.desktop
+                  }
                 />
               </ChartWrapper>
             ) : (

@@ -1,8 +1,21 @@
+import { convertCurrency } from "../../helpers/currencyHelpers";
+
 export const selectUser = (state) => state.auth.user;
 
 export const selectIsLoggedIn = (state) => state.auth.isLoggedIn;
 
 export const selectTransactions = (state) => state.transactions.transactions;
+
+const getDisplayCurrency = (state) => state.currency.displayCurrency || "UAH";
+
+const getRates = (state) => state.currency.rates || {};
+
+const convertAmount = (state, amount, currency = "UAH") => {
+  const displayCurrency = getDisplayCurrency(state);
+  const rates = getRates(state);
+
+  return convertCurrency(amount, currency, displayCurrency, rates);
+};
 
 export const selectExpenses = (state) =>
   selectTransactions(state).filter(
@@ -15,16 +28,26 @@ export const selectIncomes = (state) =>
   );
 
 export const selectTotalExpenses = (state) =>
-  selectExpenses(state).reduce(
-    (total, transaction) => total + transaction.amount,
-    0,
-  );
+  selectExpenses(state).reduce((total, transaction) => {
+    const amount = convertAmount(
+      state,
+      transaction.amount,
+      transaction.currency || "UAH",
+    );
+
+    return total + (amount ?? 0);
+  }, 0);
 
 export const selectTotalIncomes = (state) =>
-  selectIncomes(state).reduce(
-    (total, transaction) => total + transaction.amount,
-    0,
-  );
+  selectIncomes(state).reduce((total, transaction) => {
+    const amount = convertAmount(
+      state,
+      transaction.amount,
+      transaction.currency || "UAH",
+    );
+
+    return total + (amount ?? 0);
+  }, 0);
 
 export const selectBalance = (state) =>
   selectTotalIncomes(state) - selectTotalExpenses(state);
@@ -35,7 +58,13 @@ export const selectExpensesByCategory = (state) => {
   return expenses.reduce((result, transaction) => {
     const category = transaction.category;
 
-    result[category] = (result[category] || 0) + transaction.amount;
+    const amount = convertAmount(
+      state,
+      transaction.amount,
+      transaction.currency || "UAH",
+    );
+
+    result[category] = (result[category] || 0) + (amount ?? 0);
 
     return result;
   }, {});
@@ -46,7 +75,16 @@ export const selectInitialBalance = (state) => {
 
   if (!userEmail) return null;
 
-  return state.balance.balances[userEmail] ?? null;
+  const balance = state.balance.balances[userEmail];
+
+  if (balance === null || balance === undefined) return null;
+
+  const amount = typeof balance === "number" ? balance : balance.amount;
+
+  const currency =
+    typeof balance === "number" ? "UAH" : balance.currency || "UAH";
+
+  return convertAmount(state, amount, currency);
 };
 
 export const selectCurrentBalance = (state) => {
@@ -62,11 +100,27 @@ export const selectCurrentBalance = (state) => {
 
   const incomes = transactions
     .filter((transaction) => transaction.type === "income")
-    .reduce((total, transaction) => total + transaction.amount, 0);
+    .reduce((total, transaction) => {
+      const amount = convertAmount(
+        state,
+        transaction.amount,
+        transaction.currency || "UAH",
+      );
+
+      return total + (amount ?? 0);
+    }, 0);
 
   const expenses = transactions
     .filter((transaction) => transaction.type === "expense")
-    .reduce((total, transaction) => total + transaction.amount, 0);
+    .reduce((total, transaction) => {
+      const amount = convertAmount(
+        state,
+        transaction.amount,
+        transaction.currency || "UAH",
+      );
+
+      return total + (amount ?? 0);
+    }, 0);
 
   return initialBalance + incomes - expenses;
 };

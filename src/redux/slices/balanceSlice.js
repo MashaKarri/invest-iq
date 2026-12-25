@@ -4,7 +4,21 @@ const getSavedBalances = () => {
   try {
     const savedBalances = localStorage.getItem("investiq-balances");
 
-    return savedBalances ? JSON.parse(savedBalances) : {};
+    if (!savedBalances) return {};
+
+    const balances = JSON.parse(savedBalances);
+
+    return Object.fromEntries(
+      Object.entries(balances).map(([email, balance]) => [
+        email,
+        typeof balance === "number"
+          ? { amount: balance, currency: "UAH" }
+          : {
+              amount: balance.amount,
+              currency: balance.currency || "UAH",
+            },
+      ]),
+    );
   } catch {
     localStorage.removeItem("investiq-balances");
     return {};
@@ -21,9 +35,12 @@ const balanceSlice = createSlice({
 
   reducers: {
     setInitialBalance(state, action) {
-      const { email, balance } = action.payload;
+      const { email, balance, currency = "UAH" } = action.payload;
 
-      state.balances[email] = balance;
+      state.balances[email] = {
+        amount: balance,
+        currency,
+      };
     },
   },
 });

@@ -145,9 +145,9 @@ export const FieldsGroup = styled.div`
   z-index: 1;
   display: grid;
   grid-template-columns:
-    minmax(0, 1.5fr)
-    minmax(0, 1fr)
-    minmax(90px, 0.6fr);
+    minmax(0, 1.2fr)
+    minmax(0, 1.2fr)
+    minmax(0, 1.1fr);
 
   min-width: 0;
   height: 44px;
@@ -172,7 +172,10 @@ export const FieldsGroup = styled.div`
   @media (min-width: 768px) and (max-width: 1199px) {
     grid-column: 2;
     grid-row: 1;
-    grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr) minmax(75px, 0.6fr);
+    grid-template-columns:
+      minmax(0, 1.2fr)
+      minmax(0, 1.2fr)
+      minmax(0, 1.1fr);
   }
 
   @media (max-width: 767px) {
@@ -339,6 +342,45 @@ export const AmountField = styled.div`
 
   @media (max-width: 767px) {
     padding: 0 16px;
+  }
+`;
+
+export const AmountCurrencyGroup = styled.div`
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  min-width: 0;
+  height: 100%;
+  background: #ffffff;
+
+  ${AmountField} {
+    height: 100%;
+    min-width: 0;
+    padding: 0 12px 0 20px;
+  }
+
+  select {
+    height: 100%;
+    min-width: 75px;
+    padding: 0 12px;
+    border: none;
+    border-left: 2px solid #f5f6fb;
+    outline: none;
+    background: transparent;
+    color: #52555f;
+    font-family: inherit;
+    font-size: 12px;
+    cursor: pointer;
+  }
+
+  @media (max-width: 767px) {
+    ${AmountField} {
+      padding: 0 12px 0 16px;
+    }
+
+    select {
+      min-width: 75px;
+    }
   }
 `;
 

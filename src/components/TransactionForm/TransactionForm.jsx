@@ -16,6 +16,7 @@ import {
   CategoryDropdownOption,
   AmountField,
   AmountInput,
+  AmountCurrencyGroup,
   FormButton,
   ClearButton,
 } from "./TransactionForm.styled.js";
@@ -31,6 +32,9 @@ function TransactionForm({
   setSelectedCategory,
   amount,
   setAmount,
+  selectedCurrency,
+  setSelectedCurrency,
+  rates,
   isCategoryOpen,
   setIsCategoryOpen,
   categories,
@@ -42,6 +46,8 @@ function TransactionForm({
   handleClearForm,
   isSubmitting,
 }) {
+  const currencies = Object.keys(rates || {}).sort();
+
   return (
     <>
       <Tabs>
@@ -132,17 +138,31 @@ function TransactionForm({
             )}
           </CategoryDropdown>
 
-          <AmountField>
-            <AmountInput
-              type="text"
-              inputMode="decimal"
-              placeholder="0,00"
-              value={amount}
-              onChange={(event) => setAmount(event.target.value)}
-            />
+          <AmountCurrencyGroup>
+            <AmountField>
+              <AmountInput
+                type="text"
+                inputMode="decimal"
+                placeholder="0,00"
+                value={amount}
+                onChange={(event) => setAmount(event.target.value)}
+              />
 
-            <FaCalculator />
-          </AmountField>
+              <FaCalculator />
+            </AmountField>
+
+            <select
+              value={selectedCurrency}
+              onChange={(event) => setSelectedCurrency(event.target.value)}
+              aria-label="Валюта транзакції"
+            >
+              {currencies.map((currency) => (
+                <option key={currency} value={currency}>
+                  {currency}
+                </option>
+              ))}
+            </select>
+          </AmountCurrencyGroup>
         </FieldsGroup>
 
         <FormButton

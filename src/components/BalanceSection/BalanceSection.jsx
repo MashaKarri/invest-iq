@@ -15,6 +15,7 @@ import {
 function BalanceSection({
   initialBalance,
   currentBalance,
+  displayCurrency,
   balanceInput,
   setBalanceInput,
   showBalanceTooltip,
@@ -42,7 +43,7 @@ function BalanceSection({
           <input
             type="text"
             inputMode="decimal"
-            placeholder="00.00 UAH"
+            placeholder={`00.00 ${displayCurrency}`}
             value={balanceInput}
             onChange={(event) => setBalanceInput(event.target.value)}
             aria-label="Початковий баланс"
@@ -51,7 +52,7 @@ function BalanceSection({
           `${currentBalance.toLocaleString("uk-UA", {
             minimumFractionDigits: 2,
             maximumFractionDigits: 2,
-          })} UAH`
+          })} ${displayCurrency}`
         )}
 
         {showBalanceTooltip && showInitialBalanceInput && (

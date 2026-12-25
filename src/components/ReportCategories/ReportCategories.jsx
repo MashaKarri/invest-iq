@@ -1,3 +1,5 @@
+import { convertCurrency } from "../../helpers/currencyHelpers";
+
 import { IoIosArrowBack, IoIosArrowForward } from "react-icons/io";
 
 import products from "../../assets/categories-icons/expense-icons/products.svg";
@@ -58,6 +60,8 @@ function ReportCategories({
   selectedCategory,
   setSelectedCategory,
   transactions,
+  rates,
+  displayCurrency,
 }) {
   const isIncome = activeTab === "income";
 
@@ -74,7 +78,16 @@ function ReportCategories({
           transaction.type === activeTab &&
           transaction.categoryValue === categoryValue,
       )
-      .reduce((total, transaction) => total + transaction.amount, 0);
+      .reduce((total, transaction) => {
+        const convertedAmount = convertCurrency(
+          transaction.amount,
+          transaction.currency || "UAH",
+          displayCurrency,
+          rates,
+        );
+
+        return total + (convertedAmount ?? 0);
+      }, 0);
   };
 
   return (

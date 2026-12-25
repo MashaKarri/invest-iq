@@ -16,6 +16,8 @@ import {
 import { selectUser } from "../../redux/selectors/authSelectors";
 import { setInitialBalance } from "../../redux/slices/balanceSlice";
 
+import { convertCurrency, formatCurrency } from "../../helpers/currencyHelpers";
+
 import Header from "../../components/Header/Header";
 import BalanceSection from "../../components/BalanceSection/BalanceSection";
 import FinanceBackground from "../../components/FinanceBackground/FinanceBackground";
@@ -41,6 +43,12 @@ function HomePage() {
 
   const initialBalance = useSelector(selectInitialBalance);
 
+  const rates = useSelector((state) => state.currency.rates);
+  const isRatesLoading = useSelector((state) => state.currency.isLoading);
+  const displayCurrency = useSelector(
+    (state) => state.currency.displayCurrency,
+  );
+
   const [balanceInput, setBalanceInput] = useState("");
 
   const [showBalanceTooltip, setShowBalanceTooltip] = useState(false);
@@ -51,6 +59,8 @@ function HomePage() {
   const [description, setDescription] = useState("");
   const [selectedCategory, setSelectedCategory] = useState("");
   const [amount, setAmount] = useState("");
+
+  const [selectedCurrency, setSelectedCurrency] = useState("UAH");
 
   const [isCategoryOpen, setIsCategoryOpen] = useState(false);
 
@@ -112,6 +122,7 @@ function HomePage() {
       setInitialBalance({
         email: user.email,
         balance: numericBalance,
+        currency: displayCurrency,
       }),
     );
 
@@ -132,10 +143,10 @@ function HomePage() {
     return new Date(`${date}T00:00:00`).toLocaleDateString("uk-UA");
   };
 
-  const formatAmount = (amount, type) => {
+  const formatAmount = (amount, type, currency = "UAH") => {
     const sign = type === "expense" ? "-" : "+";
 
-    return `${sign}${Number(amount).toFixed(2)} грн.`;
+    return `${sign}${formatCurrency(amount, currency)}`;
   };
 
   const handleAddTransaction = async () => {
@@ -163,6 +174,23 @@ function HomePage() {
       return;
     }
 
+    if (isRatesLoading) {
+      toast.error("Дочекайтеся завантаження курсів валют");
+      return;
+    }
+
+    const convertedAmount = convertCurrency(
+      numericAmount,
+      selectedCurrency,
+      displayCurrency,
+      rates,
+    );
+
+    if (convertedAmount === null) {
+      toast.error("Не вдалося отримати курс цієї валюти");
+      return;
+    }
+
     if (activeTab === "expense") {
       const availableBalance = Number(currentBalance.toFixed(2));
 
@@ -171,7 +199,7 @@ function HomePage() {
         return;
       }
 
-      if (numericAmount > availableBalance) {
+      if (convertedAmount > availableBalance) {
         toast.error("Сума витрати перевищує доступний баланс");
         return;
       }
@@ -188,6 +216,7 @@ function HomePage() {
       category: categoryLabel,
       categoryValue: selectedCategory,
       amount: numericAmount,
+      currency: selectedCurrency,
       type: activeTab,
       userEmail: user.email,
     };
@@ -204,6 +233,7 @@ function HomePage() {
       setDescription("");
       setSelectedCategory("");
       setAmount("");
+      setSelectedCurrency("UAH");
 
       toast.success(
         activeTab === "expense"
@@ -227,6 +257,7 @@ function HomePage() {
     setDescription("");
     setSelectedCategory("");
     setAmount("");
+    setSelectedCurrency("UAH");
     setIsCategoryOpen(false);
   };
 
@@ -248,7 +279,14 @@ function HomePage() {
     const monthlyTotals = userTransactions.reduce((result, transaction) => {
       const month = transaction.date.slice(0, 7);
 
-      result[month] = (result[month] || 0) + transaction.amount;
+      const convertedAmount = convertCurrency(
+        transaction.amount,
+        transaction.currency || "UAH",
+        displayCurrency,
+        rates,
+      );
+
+      result[month] = (result[month] || 0) + (convertedAmount ?? 0);
 
       return result;
     }, {});
@@ -292,6 +330,7 @@ function HomePage() {
           <BalanceSection
             initialBalance={initialBalance}
             currentBalance={currentBalance}
+            displayCurrency={displayCurrency}
             balanceInput={balanceInput}
             setBalanceInput={setBalanceInput}
             showBalanceTooltip={showBalanceTooltip}
@@ -311,6 +350,9 @@ function HomePage() {
               setSelectedCategory={setSelectedCategory}
               amount={amount}
               setAmount={setAmount}
+              selectedCurrency={selectedCurrency}
+              setSelectedCurrency={setSelectedCurrency}
+              rates={rates}
               isCategoryOpen={isCategoryOpen}
               setIsCategoryOpen={setIsCategoryOpen}
               categories={categories}
@@ -332,7 +374,10 @@ function HomePage() {
                 handleDeleteTransaction={handleDeleteTransaction}
               />
 
-              <MonthlySummary monthlySummary={monthlySummary} />
+              <MonthlySummary
+                monthlySummary={monthlySummary}
+                displayCurrency={displayCurrency}
+              />
             </ContentGrid>
           </MainCard>
         </HomeContent>
