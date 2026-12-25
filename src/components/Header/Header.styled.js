@@ -214,3 +214,46 @@ export const CancelButton = styled.button`
     cursor: not-allowed;
   }
 `;
+
+export const LanguageSelect = styled.select`
+  appearance: none;
+  -webkit-appearance: none;
+  min-width: 125px;
+  height: 36px;
+  margin-right: 16px;
+  padding: 0 34px 0 14px;
+  border: 1px solid #e8eaf0;
+  border-radius: 12px;
+  background-color: #ffffff;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%2352555f' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 12px center;
+  color: #52555f;
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 500;
+  cursor: pointer;
+  outline: none;
+  transition:
+    border-color 0.2s ease,
+
+  &:hover {
+    border-color: #ff751d;
+  }
+
+  &:focus {
+    border-color: #ff751d;
+  }
+
+  option {
+    color: #52555f;
+    background-color: #ffffff;
+  }
+
+  @media (max-width: 767px) {
+    min-width: 105px;
+    height: 34px;
+    padding-left: 9px;
+    font-size: 11px;
+  }
+`;

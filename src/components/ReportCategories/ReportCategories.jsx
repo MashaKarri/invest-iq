@@ -132,9 +132,7 @@ function ReportCategories({
                 <img src={category.icon} alt="" />
               </CategoryIcon>
 
-              <CategoryName $wrap={category.value === "utilities"}>
-                {category.name}
-              </CategoryName>
+              <CategoryName>{category.name}</CategoryName>
             </CategoryItem>
           );
         })}

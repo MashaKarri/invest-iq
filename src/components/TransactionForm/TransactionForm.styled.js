@@ -65,10 +65,10 @@ export const Tab = styled.button`
 export const TransactionForm = styled.div`
   display: grid;
   grid-template-columns:
-    auto
+    minmax(100px, auto)
     minmax(0, 1fr)
-    auto
-    auto;
+    minmax(110px, auto)
+    minmax(110px, auto);
 
   align-items: center;
   gap: 15px;
@@ -149,6 +149,7 @@ export const FieldsGroup = styled.div`
     minmax(0, 1.2fr)
     minmax(0, 1.1fr);
 
+  width: 100%;
   min-width: 0;
   height: 44px;
   border: 2px solid #f5f6fb;
@@ -163,6 +164,7 @@ export const FieldsGroup = styled.div`
     border: none;
     border-radius: 0;
     background: transparent;
+    box-sizing: border-box;
   }
 
   > * + * {
@@ -172,15 +174,11 @@ export const FieldsGroup = styled.div`
   @media (min-width: 768px) and (max-width: 1199px) {
     grid-column: 2;
     grid-row: 1;
-    grid-template-columns:
-      minmax(0, 1.2fr)
-      minmax(0, 1.2fr)
-      minmax(0, 1.1fr);
   }
 
   @media (max-width: 767px) {
     grid-column: 1 / -1;
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
     grid-auto-rows: 44px;
     height: auto;
     border-radius: 16px;
@@ -244,6 +242,8 @@ export const CategoryDropdownButton = styled.button`
   box-sizing: border-box;
 
   span {
+    display: block;
+    min-width: 0;
     overflow: hidden;
     white-space: nowrap;
     text-overflow: ellipsis;
@@ -347,22 +347,32 @@ export const AmountField = styled.div`
 
 export const AmountCurrencyGroup = styled.div`
   display: grid;
-  grid-template-columns: minmax(0, 1fr) auto;
+  grid-template-columns: minmax(0, 1fr) 75px;
   align-items: center;
+  width: 100%;
   min-width: 0;
   height: 100%;
   background: #ffffff;
 
   ${AmountField} {
+    display: flex;
+    align-items: center;
+    gap: 6px;
     height: 100%;
     min-width: 0;
-    padding: 0 12px 0 20px;
+    padding: 0 8px 0 12px;
+    box-sizing: border-box;
+
+    svg {
+      flex-shrink: 0;
+    }
   }
 
   select {
+    width: 75px;
+    min-width: 0;
     height: 100%;
-    min-width: 75px;
-    padding: 0 12px;
+    padding: 0 5px;
     border: none;
     border-left: 2px solid #f5f6fb;
     outline: none;
@@ -371,15 +381,14 @@ export const AmountCurrencyGroup = styled.div`
     font-family: inherit;
     font-size: 12px;
     cursor: pointer;
+    box-sizing: border-box;
   }
 
   @media (max-width: 767px) {
-    ${AmountField} {
-      padding: 0 12px 0 16px;
-    }
+    grid-template-columns: minmax(0, 1fr) 75px;
 
-    select {
-      min-width: 75px;
+    ${AmountField} {
+      padding: 0 8px 0 12px;
     }
   }
 `;

@@ -60,15 +60,15 @@ export const CategoryTab = styled.span`
 
 export const CategoriesGrid = styled.div`
   display: grid;
-  grid-template-columns: repeat(6, 84px);
+  grid-template-columns: repeat(6, 94px);
   justify-content: center;
-  column-gap: 20px;
+  column-gap: 25px;
   row-gap: 40px;
 
   ${({ $income }) =>
     $income &&
     `
-      grid-template-columns: repeat(2, 84px);
+      grid-template-columns: repeat(2, 94px);
       column-gap: 20px;
       row-gap: 0;
     `}
@@ -169,17 +169,23 @@ export const CategoryIcon = styled.div`
 `;
 
 export const CategoryName = styled.span`
-  max-width: ${({ $wrap }) => ($wrap ? "84px" : "none")};
-  white-space: ${({ $wrap }) => ($wrap ? "normal" : "nowrap")};
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  min-height: 30px;
+  padding: 0 2px;
+  box-sizing: border-box;
+  white-space: normal;
   font-weight: 400;
-  font-size: 12px;
+  font-size: 11px;
+  line-height: 1.2;
   letter-spacing: 0.02em;
   color: #52555f;
   text-align: center;
 
   @media (max-width: 767px) {
     max-width: 96px;
-    white-space: normal;
-    line-height: 1.2;
+    min-height: 30px;
   }
 `;
