@@ -6,13 +6,12 @@ import { toast } from "react-toastify";
 import { logout } from "../../redux/slices/authSlice";
 import { selectUser } from "../../redux/selectors/authSelectors";
 
+import LanguageSwitcher from "../LanguageSwitcher/LanguageSwitcher";
 import LoadingSpinner from "../LoadingSpinner/LoadingSpinner";
 
 import logo from "../../assets/logo.png";
 import { RxCross2 } from "react-icons/rx";
 import { IoExitOutline } from "react-icons/io5";
-
-import loadTranslate from "../../translations/translate";
 
 import {
   HeaderWrapper,
@@ -29,7 +28,6 @@ import {
   ModalButtons,
   ConfirmButton,
   CancelButton,
-  LanguageSelect,
 } from "./Header.styled.js";
 
 function Header() {
@@ -39,10 +37,6 @@ function Header() {
 
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [isLoggingOut, setIsLoggingOut] = useState(false);
-
-  const [selectedLanguage, setSelectedLanguage] = useState(
-    () => localStorage.getItem("investiq-language") || "ukrainian",
-  );
 
   const isLoggingOutRef = useRef(false);
 
@@ -65,19 +59,6 @@ function Header() {
     toast.success("Ви успішно вийшли з акаунта!");
   };
 
-  const handleLanguageChange = async (language) => {
-    try {
-      const translator = await loadTranslate();
-
-      translator.changeLanguage(language);
-
-      localStorage.setItem("investiq-language", language);
-      setSelectedLanguage(language);
-    } catch (error) {
-      console.error("Помилка зміни мови:", error);
-    }
-  };
-
   return (
     <>
       <HeaderWrapper>
@@ -87,24 +68,8 @@ function Header() {
         </Logo>
 
         <HeaderRight>
-          <LanguageSelect
-            className="ignore"
-            value={selectedLanguage}
-            onChange={(e) => handleLanguageChange(e.target.value)}
-          >
-            <option value="ukrainian">Українська</option>
-            <option value="english">English</option>
-            <option value="polish">Polski</option>
-            <option value="deutsch">Deutsch</option>
-            <option value="french">Français</option>
-            <option value="spanish">Español</option>
-            <option value="italian">Italiano</option>
-            <option value="portuguese">Português</option>
-            <option value="turkish">Türkçe</option>
-            <option value="japanese">日本語</option>
-            <option value="korean">한국어</option>
-            <option value="arabic">العربية</option>
-          </LanguageSelect>
+          <LanguageSwitcher />
+
           <Avatar>{user?.name?.trim()?.charAt(0).toUpperCase() || "U"}</Avatar>
 
           <UserName>{user?.name || "User Name"}</UserName>

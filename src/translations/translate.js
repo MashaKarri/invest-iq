@@ -26,6 +26,7 @@ const loadTranslate = () => {
 
         resolve(translator);
       } catch (error) {
+        translatePromise = null;
         reject(error);
       }
     };

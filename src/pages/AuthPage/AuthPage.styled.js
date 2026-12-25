@@ -10,6 +10,7 @@ export const AuthHeader = styled.header`
   padding: 13px 26px;
   display: flex;
   align-items: center;
+  justify-content: space-between;
   background: #ffffff;
   position: relative;
   z-index: 2;

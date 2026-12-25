@@ -1,5 +1,4 @@
 import { useGoogleLogin } from "@react-oauth/google";
-
 import { useState } from "react";
 import { useDispatch } from "react-redux";
 import { useNavigate } from "react-router-dom";
@@ -12,6 +11,7 @@ import { FcGoogle } from "react-icons/fc";
 import { toast } from "react-toastify";
 
 import AuthBackground from "../../components/AuthBackground/AuthBackground";
+import LanguageSwitcher from "../../components/LanguageSwitcher/LanguageSwitcher";
 
 import {
   AuthWrapper,
@@ -185,6 +185,8 @@ function AuthPage() {
           <img src={logo} alt="InvestIQ logo" />
           <span>INVESTIQ</span>
         </Brand>
+
+        <LanguageSwitcher />
       </AuthHeader>
 
       <AuthContent>
